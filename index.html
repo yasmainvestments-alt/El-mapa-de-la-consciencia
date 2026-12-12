@@ -1,0 +1,2185 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>El Mapa de la Conciencia® - David R. Hawkins</title>
+
+  <!-- Favicon e Icono Apple Touch en miniatura (SVG Cyan Neón sobre fondo oscuro) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2300ffff' stroke-opacity='0.55' stroke-width='2'/%3E%3Cdefs%3E%3Cfilter id='g' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeGaussianBlur stdDeviation='2.2' result='b'/%3E%3CfeMerge%3E%3CfeMergeNode in='b'/%3E%3CfeMergeNode in='SourceGraphic'/%3E%3C/feMerge%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23g)'%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2300ffff' stroke-opacity='0.35' stroke-width='1.5'/%3E%3Cpath d='M32 11v42M24 19l8-8 8 8M18 32h28' stroke='%2300ffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%2300ffff'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2305070a'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2300ffff' stroke-opacity='0.55' stroke-width='2'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2300ffff' stroke-opacity='0.35' stroke-width='1.5'/%3E%3Cpath d='M32 11v42M24 19l8-8 8 8M18 32h28' stroke='%2300ffff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%2300ffff'/%3E%3C/svg%3E" />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Orbitron (futurista/calibración), Cinzel (títulos espirituales) e Inter (lectura fluida iOS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            display: ['Orbitron', 'sans-serif'],
+            serif: ['Cinzel', 'serif'],
+          },
+          colors: {
+            void: '#05070a',
+            cyanNeon: '#00ffff',
+          },
+          transitionTimingFunction: {
+            'ios-spring': 'cubic-bezier(0.32, 0.72, 0, 1)',
+            'ios-bounce': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --cyan-neon: #00ffff;
+      --ios-spring: cubic-bezier(0.32, 0.72, 0, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #05070a;
+      color: #f1f5f9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Fondo animado de partículas */
+    #particle-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Resplandor ambiental sutil */
+    .ambient-glow {
+      position: fixed;
+      width: 55vw;
+      height: 55vw;
+      max-width: 700px;
+      max-height: 700px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(0, 255, 255, 0.08) 0%, rgba(0, 255, 255, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(40px);
+    }
+
+    /* Glassmorphism estilo iOS */
+    .ios-glass {
+      background: rgba(10, 16, 26, 0.68);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(0, 255, 255, 0.22);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .ios-glass-strong {
+      background: rgba(8, 13, 22, 0.86);
+      backdrop-filter: blur(28px) saturate(200%);
+      -webkit-backdrop-filter: blur(28px) saturate(200%);
+      border: 1px solid rgba(0, 255, 255, 0.35);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 25px rgba(0, 255, 255, 0.12);
+    }
+
+    /* Microinteracciones estilo iPhone */
+    .ios-btn {
+      transition: transform 0.35s var(--ios-spring), box-shadow 0.35s var(--ios-spring), background-color 0.25s ease, border-color 0.25s ease;
+      user-select: none;
+    }
+    .ios-btn:hover {
+      transform: translateY(-1.5px);
+    }
+    .ios-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Barra de nivel inspirada en la imagen */
+    .level-pill {
+      position: relative;
+      transition: transform 0.42s var(--ios-spring), box-shadow 0.42s var(--ios-spring), filter 0.3s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    .level-pill:hover {
+      transform: translateX(6px) scale(1.015);
+      filter: brightness(1.14);
+    }
+    .level-pill:active {
+      transform: scale(0.97);
+    }
+    .level-pill.active-level {
+      transform: translateX(10px) scale(1.03);
+      box-shadow: 0 0 24px var(--pill-glow, rgba(0, 255, 255, 0.55)), inset 0 0 12px rgba(255, 255, 255, 0.35);
+      border-color: rgba(255, 255, 255, 0.85) !important;
+    }
+
+    /* Switch estilo iOS */
+    .ios-switch {
+      width: 50px;
+      height: 30px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.9);
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      position: relative;
+      transition: background-color 0.35s var(--ios-spring), box-shadow 0.35s var(--ios-spring);
+      cursor: pointer;
+    }
+    .ios-switch.on {
+      background: #00ffff;
+      box-shadow: 0 0 16px rgba(0, 255, 255, 0.65);
+    }
+    .ios-switch-knob {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ffffff;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+      transition: transform 0.38s var(--ios-spring);
+    }
+    .ios-switch.on .ios-switch-knob {
+      transform: translateX(20px);
+      background: #05070a;
+    }
+
+    /* Animaciones de entrada estilo iOS Sheet / Card */
+    @keyframes iosSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+    .animate-ios-card {
+      animation: iosSlideUp 0.48s var(--ios-spring) forwards;
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.06); }
+    }
+    .aura-pulse {
+      animation: pulseAura 3.5s ease-in-out infinite;
+    }
+
+    /* Scrollbar personalizado cyan neón */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(5, 7, 10, 0.8);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(0, 255, 255, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 255, 255, 0.7);
+    }
+
+    /* Ocultar barra de scroll horizontal en segmented control móvil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+  <!-- Canvas de Partículas Flotantes Cyan Neón -->
+  <canvas id="particle-canvas"></canvas>
+  <div class="ambient-glow -top-32 -left-32"></div>
+  <div class="ambient-glow bottom-0 right-0" style="background: radial-gradient(circle, rgba(0, 255, 255, 0.06) 0%, transparent 70%);"></div>
+
+  <!-- Toast / Notificación flotante estilo iOS Dynamic Island -->
+  <div id="ios-toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-6 transition-all duration-500 ease-ios-spring">
+    <div class="ios-glass-strong px-5 py-2.5 rounded-full flex items-center gap-2.5 border border-cyan-400/60 shadow-[0_0_25px_rgba(0,255,255,0.35)]">
+      <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-ping"></span>
+      <span id="ios-toast-text" class="text-xs sm:text-sm font-medium text-cyan-100 tracking-wide">Guardado</span>
+    </div>
+  </div>
+
+  <!-- Contenedor Principal -->
+  <div class="relative z-10 max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 pb-12 flex flex-col min-h-screen">
+
+    <!-- Barra Superior / Header Estilo iOS -->
+    <header class="ios-glass rounded-3xl p-4 sm:p-5 mb-5 border border-cyan-400/30">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        
+        <!-- Título Principal -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-cyan-400/10 border border-cyan-400/50 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(0,255,255,0.25)]">
+            <svg class="w-6 h-6 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18l-4 4m4-4l4 4M5 12h14M7 17l5 4 5-4" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-serif text-lg sm:text-2xl font-bold tracking-wider text-white drop-shadow-[0_0_12px_rgba(0,255,255,0.45)]">
+                EL MAPA DE LA CONCIENCIA®
+              </h1>
+              <span class="text-[11px] font-display uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/40">
+                David R. Hawkins
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-cyan-100/70 mt-0.5">
+              Escala Vibracional de Frecuencias, Campos de Energía y Cuaderno de Estudio Interactivo
+            </p>
+          </div>
+        </div>
+
+        <!-- Controles Superiores: Modo Edición + Respaldo JSON -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <!-- Switch Modo Edición -->
+          <div class="flex items-center gap-2.5 px-3.5 py-1.5 rounded-2xl bg-slate-900/80 border border-cyan-400/25">
+            <span class="text-xs font-medium text-cyan-100">Modo Editar</span>
+            <button id="toggle-edit-btn" type="button" role="switch" aria-checked="false" class="ios-switch" title="Activar o desactivar edición en tiempo real">
+              <span class="ios-switch-knob"></span>
+            </button>
+          </div>
+
+          <!-- Botón Agregar Nuevo Nivel / Concepto -->
+          <button id="btn-open-new-modal" type="button" class="ios-btn px-3.5 py-2 rounded-2xl bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-300 border border-cyan-400/50 text-xs font-semibold flex items-center gap-1.5 shadow-[0_0_15px_rgba(0,255,255,0.18)]">
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Nuevo Nivel / Tema</span>
+          </button>
+
+          <!-- Exportar JSON -->
+          <button id="btn-export-json" type="button" class="ios-btn px-3 py-2 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-cyan-400/25 text-xs font-medium flex items-center gap-1.5" title="Descargar copia de seguridad en JSON">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+            </svg>
+            <span class="hidden sm:inline">Exportar</span>
+          </button>
+
+          <!-- Importar JSON -->
+          <label class="ios-btn cursor-pointer px-3 py-2 rounded-2xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-cyan-400/25 text-xs font-medium flex items-center gap-1.5" title="Cargar respaldo JSON">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12" />
+            </svg>
+            <span class="hidden sm:inline">Importar</span>
+            <input id="input-import-json" type="file" accept=".json" class="hidden" />
+          </label>
+
+          <!-- Restaurar Original -->
+          <button id="btn-reset-data" type="button" class="ios-btn px-3 py-2 rounded-2xl bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-500/30 text-xs font-medium" title="Restaurar texto original">
+            Restaurar
+          </button>
+        </div>
+      </div>
+
+      <!-- Segmented Control estilo iOS para navegación principal -->
+      <nav class="mt-4 pt-3 border-t border-cyan-400/15 flex items-center gap-1.5 overflow-x-auto no-scrollbar" aria-label="Secciones principales">
+        <button data-tab="escala" class="nav-tab-btn ios-btn shrink-0 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-cyan-400 text-slate-950 shadow-[0_0_18px_rgba(0,255,255,0.45)]">
+          Escala Vibracional (17 Niveles)
+        </button>
+        <button data-tab="conciencia" class="nav-tab-btn ios-btn shrink-0 px-4 py-2 rounded-2xl text-xs sm:text-sm font-medium text-cyan-100/80 hover:text-white bg-slate-900/60 border border-cyan-400/20">
+          Qué es la Conciencia
+        </button>
+        <button data-tab="que-es" class="nav-tab-btn ios-btn shrink-0 px-4 py-2 rounded-2xl text-xs sm:text-sm font-medium text-cyan-100/80 hover:text-white bg-slate-900/60 border border-cyan-400/20">
+          ¿Qué es el Mapa?
+        </button>
+        <button data-tab="que-no-es" class="nav-tab-btn ios-btn shrink-0 px-4 py-2 rounded-2xl text-xs sm:text-sm font-medium text-cyan-100/80 hover:text-white bg-slate-900/60 border border-cyan-400/20">
+          Qué NO es el Mapa
+        </button>
+        <button data-tab="notas" class="nav-tab-btn ios-btn shrink-0 px-4 py-2 rounded-2xl text-xs sm:text-sm font-medium text-cyan-100/80 hover:text-white bg-slate-900/60 border border-cyan-400/20 flex items-center gap-1.5">
+          <span>Mis Notas y Estudios</span>
+          <span id="notes-badge-count" class="px-1.5 py-0.2 rounded-full text-[10px] font-display bg-cyan-400/20 text-cyan-300 border border-cyan-400/40">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- Banner indicador cuando el Modo Edición está activo -->
+    <div id="edit-mode-banner" class="hidden mb-4 ios-glass rounded-2xl px-4 py-2.5 border border-amber-400/50 bg-amber-500/10 flex flex-wrap items-center justify-between gap-2 animate-ios-card">
+      <div class="flex items-center gap-2 text-xs sm:text-sm text-amber-200">
+        <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+        <span><strong>Modo Edición Activo:</strong> Haz clic en cualquier título, frecuencia, color o punto explicativo para modificarlo, eliminarlo o agregar nuevos ítems.</span>
+      </div>
+      <span class="text-[11px] text-amber-300/80 font-mono">Auto-guardado en navegador</span>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL DINÁMICO -->
+    <main class="flex-1">
+
+      <!-- VISTA 1: ESCALA VIBRACIONAL DE EMOCIONES (2 COLUMNAS COMO LA IMAGEN) -->
+      <section id="view-escala" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        
+        <!-- COLUMNA IZQUIERDA (5 cols): Escala vertical de barras neón difuminadas -->
+        <div class="lg:col-span-5 ios-glass rounded-3xl p-4 sm:p-5 border border-cyan-400/30">
+          <div class="flex items-center justify-between mb-3 px-1">
+            <div>
+              <h2 class="font-serif text-sm sm:text-base font-bold tracking-wider text-cyan-300 uppercase">
+                Escala Vibracional
+              </h2>
+              <p class="text-[11px] text-slate-400">Selecciona un nivel para explorar su campo energético</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] font-display tracking-widest text-cyan-300/90 uppercase">
+              <span>Emoción</span>
+              <span class="text-cyan-500">|</span>
+              <span>Calibración</span>
+            </div>
+          </div>
+
+          <!-- Lista Vertical de Niveles -->
+          <div id="levels-scale-container" class="space-y-2 relative">
+            <!-- Renderizado dinámicamente por JS -->
+          </div>
+        </div>
+
+        <!-- COLUMNA DERECHA (7 cols): Silueta Energética Interactiva + Panel de Explicación Estilo iOS -->
+        <div class="lg:col-span-7 flex flex-col gap-5">
+          
+          <!-- Tarjeta Superior: Silueta Humana Luminosa y Ejes (Inspirada en la imagen) -->
+          <div class="ios-glass rounded-3xl p-4 sm:p-5 border border-cyan-400/30 relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-[11px] font-display uppercase tracking-widest text-cyan-300">
+                Mapa Corporal & Polaridad Energética
+              </span>
+              <span id="silhouette-zone-label" class="text-xs font-semibold px-3 py-1 rounded-full bg-cyan-400/15 text-cyan-200 border border-cyan-400/40">
+                Nivel Activo: Coraje (200)
+              </span>
+            </div>
+
+            <div class="grid grid-cols-12 items-center gap-2 py-2">
+              
+              <!-- Eje Izquierdo: PRE-SALUD / PRE-ENFERMEDAD -->
+              <div class="col-span-3 flex flex-col items-center justify-between h-64 sm:h-72 py-1 select-none">
+                <div class="flex flex-col items-center text-center">
+                  <span class="text-[10px] sm:text-xs font-display font-bold tracking-wider text-cyan-300 drop-shadow-[0_0_8px_rgba(0,255,255,0.6)]">
+                    PRE-SALUD
+                  </span>
+                  <span class="text-[9px] text-cyan-200/60 mt-0.5">200 a 1000</span>
+                </div>
+                
+                <!-- Flecha vertical doble estilo imagen -->
+                <div class="flex-1 w-full flex flex-col items-center justify-center my-1.5">
+                  <div class="w-0.5 flex-1 bg-gradient-to-b from-cyan-400 via-emerald-400 to-amber-400 relative">
+                    <div class="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 border-t-2 border-l-2 border-cyan-300 rotate-45"></div>
+                  </div>
+                  <div class="my-1.5 px-1.5 py-0.5 rounded bg-slate-900/90 border border-cyan-400/40 text-[9px] font-display text-cyan-300">
+                    200
+                  </div>
+                  <div class="w-0.5 flex-1 bg-gradient-to-b from-amber-400 via-orange-500 to-rose-500 relative">
+                    <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 border-b-2 border-r-2 border-rose-400 rotate-45"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-center text-center">
+                  <span class="text-[10px] sm:text-xs font-display font-bold tracking-wider text-rose-400 drop-shadow-[0_0_8px_rgba(244,63,94,0.5)]">
+                    PRE-ENFERMEDAD
+                  </span>
+                  <span class="text-[9px] text-rose-200/60 mt-0.5">Debajo de 200</span>
+                </div>
+              </div>
+
+              <!-- Centro: Silueta Humana Luminosa Interactiva SVG -->
+              <div class="col-span-6 flex items-center justify-center relative h-64 sm:h-72">
+                <!-- Aura de fondo dinámica según color del nivel -->
+                <div id="body-aura-bg" class="absolute w-44 h-60 rounded-full blur-2xl opacity-45 transition-all duration-700 aura-pulse" style="background: #10b981;"></div>
+                
+                <svg id="human-energy-svg" viewBox="0 0 220 360" class="h-full w-auto relative z-10 drop-shadow-[0_0_15px_rgba(0,255,255,0.3)]">
+                  <defs>
+                    <linearGradient id="bodyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#ff00aa" stop-opacity="0.32" />
+                      <stop offset="18%" stop-color="#8b5cf6" stop-opacity="0.28" />
+                      <stop offset="35%" stop-color="#00ffff" stop-opacity="0.30" />
+                      <stop offset="50%" stop-color="#10b981" stop-opacity="0.32" />
+                      <stop offset="68%" stop-color="#eab308" stop-opacity="0.28" />
+                      <stop offset="84%" stop-color="#f97316" stop-opacity="0.28" />
+                      <stop offset="100%" stop-color="#ff003c" stop-opacity="0.32" />
+                    </linearGradient>
+                    <filter id="neonGlow" x="-50%" y="-50%" width="200%" height="200%">
+                      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                      <feMerge>
+                        <feMergeNode in="coloredBlur"/>
+                        <feMergeNode in="SourceGraphic"/>
+                      </feMerge>
+                    </filter>
+                  </defs>
+
+                  <!-- Geometría Sagrada decorativa en esquinas (como la imagen) -->
+                  <g stroke="rgba(0,255,255,0.28)" stroke-width="0.8" fill="none">
+                    <circle cx="32" cy="36" r="14" />
+                    <polygon points="32,22 44,43 20,43" />
+                    <polygon points="32,50 44,29 20,29" />
+                    
+                    <circle cx="188" cy="36" r="14" />
+                    <circle cx="188" cy="36" r="7" />
+                    <polygon points="188,22 200,36 188,50 176,36" />
+
+                    <circle cx="32" cy="322" r="14" />
+                    <polygon points="32,308 44,329 20,329" />
+                    <circle cx="188" cy="322" r="14" />
+                    <rect x="179" y="313" width="18" height="18" transform="rotate(45 188 322)" />
+                  </g>
+
+                  <!-- Silueta Humana Estilizada -->
+                  <path d="M110,24 
+                           C123,24 132,34 132,48 
+                           C132,60 124,69 118,73 
+                           L120,82 
+                           C142,86 158,96 164,115 
+                           L178,175 
+                           C180,183 173,187 168,181 
+                           L153,128 
+                           L147,168 
+                           L153,215 
+                           L146,285 
+                           L142,336 
+                           C141,343 131,343 130,336 
+                           L123,242 
+                           L113,218 
+                           L107,218 
+                           L97,242 
+                           L90,336 
+                           C89,343 79,343 78,336 
+                           L74,285 
+                           L67,215 
+                           L73,168 
+                           L67,128 
+                           L52,181 
+                           C47,187 40,183 42,175 
+                           L56,115 
+                           C62,96 78,86 100,82 
+                           L102,73 
+                           C96,69 88,60 88,48 
+                           C88,34 97,24 110,24 Z" 
+                        fill="url(#bodyGrad)" 
+                        stroke="rgba(0, 255, 255, 0.75)" 
+                        stroke-width="1.6" />
+
+                  <!-- Línea central de energía (Sushumna) -->
+                  <line x1="110" y1="36" x2="110" y2="220" stroke="rgba(255,255,255,0.35)" stroke-width="1" stroke-dasharray="3 3" />
+
+                  <!-- Nodos Energéticos Interactivos (Chakras / Centros) -->
+                  <!-- 1. Corona (Iluminación / Paz: 600-1000) -->
+                  <g class="chakra-node cursor-pointer" data-target-cal="1000">
+                    <circle cx="110" cy="34" r="9" fill="#ff00aa" opacity="0.35" />
+                    <circle cx="110" cy="34" r="4.5" fill="#ff00aa" stroke="#fff" stroke-width="1" />
+                  </g>
+                  <!-- 2. Entrecejo / Mente Superior (Alegría / Razón: 400-540) -->
+                  <g class="chakra-node cursor-pointer" data-target-cal="540">
+                    <circle cx="110" cy="52" r="8" fill="#8b5cf6" opacity="0.35" />
+                    <circle cx="110" cy="52" r="4" fill="#8b5cf6" stroke="#fff" stroke-width="1" />
+                  </g>
+                  <!-- 3. Garganta / Voluntad & Aceptación (310-350) -->
+                  <g class="chakra-node cursor-pointer" data-target-cal="350">
+                    <circle cx="110" cy="82" r="8" fill="#0ea5e9" opacity="0.35" />
+                    <circle cx="110" cy="82" r="4" fill="#0ea5e9" stroke="#fff" stroke-width="1" />
+                  </g>
+                  <!-- 4. Corazón / Amor & Neutralidad (250-500) -->
+                  <g class="chakra-node cursor-pointer" data-target-cal="500">
+                    <circle cx="110" cy="116" r="10" fill="#00ffff" opacity="0.4" />
+                    <circle cx="110" cy="116" r="5" fill="#00ffff" stroke="#fff" stroke-width="1.2" />
+                  </g>
+                  <!-- 5. Plexo Solar / Coraje & Poder Personal (150-200) -->
+                  <g class="chakra-node cursor-pointer" data-target-cal="200">
+                    <circle cx="110" cy="150" r="10" fill="#10b981" opacity="0.45" />
+                    <circle cx="110" cy="150" r="5" fill="#10b981" stroke="#fff" stroke-width="1.2" />
+                  </g>
+                  <!-- 6. Sacro / Deseo & Miedo (75-125) -->
+                  <g class="chakra-node cursor-pointer" data-target-cal="125">
+                    <circle cx="110" cy="182" r="9" fill="#eab308" opacity="0.4" />
+                    <circle cx="110" cy="182" r="4.5" fill="#eab308" stroke="#fff" stroke-width="1" />
+                  </g>
+                  <!-- 7. Raíz / Supervivencia, Apatía, Culpa, Vergüenza (20-50) -->
+                  <g class="chakra-node cursor-pointer" data-target-cal="20">
+                    <circle cx="110" cy="212" r="9" fill="#ff003c" opacity="0.4" />
+                    <circle cx="110" cy="212" r="4.5" fill="#ff003c" stroke="#fff" stroke-width="1" />
+                  </g>
+
+                  <!-- Indicador brillante activo sobre la silueta -->
+                  <circle id="active-chakra-ring" cx="110" cy="150" r="15" fill="none" stroke="#00ffff" stroke-width="2" filter="url(#neonGlow)" />
+                </svg>
+              </div>
+
+              <!-- Eje Derecho: EXPANDIDO (PODER) / CONTRAÍDO (FUERZA) -->
+              <div class="col-span-3 flex flex-col items-center justify-between h-64 sm:h-72 py-1 select-none">
+                <div class="flex flex-col items-center text-center">
+                  <span class="text-[10px] sm:text-xs font-display font-bold tracking-wider text-cyan-300 drop-shadow-[0_0_8px_rgba(0,255,255,0.6)]">
+                    EXPANDIDO
+                  </span>
+                  <span class="text-[9px] text-emerald-300 font-semibold mt-0.5">PODER (200+)</span>
+                </div>
+
+                <!-- Flecha vertical doble estilo imagen -->
+                <div class="flex-1 w-full flex flex-col items-center justify-center my-1.5">
+                  <div class="w-0.5 flex-1 bg-gradient-to-b from-fuchsia-400 via-cyan-400 to-emerald-400 relative">
+                    <div class="absolute -top-1 left-1/2 -translate-x-1/2 w-2 h-2 border-t-2 border-l-2 border-fuchsia-300 rotate-45"></div>
+                  </div>
+                  <div class="my-1.5 px-1.5 py-0.5 rounded bg-slate-900/90 border border-cyan-400/40 text-[9px] font-display text-cyan-300">
+                    10ˣ
+                  </div>
+                  <div class="w-0.5 flex-1 bg-gradient-to-b from-lime-400 via-orange-500 to-red-500 relative">
+                    <div class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 border-b-2 border-r-2 border-red-400 rotate-45"></div>
+                  </div>
+                </div>
+
+                <div class="flex flex-col items-center text-center">
+                  <span class="text-[10px] sm:text-xs font-display font-bold tracking-wider text-orange-400 drop-shadow-[0_0_8px_rgba(251,146,60,0.5)]">
+                    CONTRAÍDO
+                  </span>
+                  <span class="text-[9px] text-rose-300 font-semibold mt-0.5">FUERZA (&lt;200)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tarjeta Inferior: Detalle Completo del Nivel Seleccionado (Estilo iOS Sheet) -->
+          <div id="level-detail-card" class="ios-glass-strong rounded-3xl p-5 sm:p-6 border border-cyan-400/40 transition-all duration-500">
+            <!-- Renderizado dinámicamente por JS -->
+          </div>
+
+        </div>
+      </section>
+
+      <!-- VISTA 2: QUÉ ES LA CONCIENCIA -->
+      <section id="view-conciencia" class="hidden max-w-4xl mx-auto animate-ios-card">
+        <div id="section-conciencia-container" class="ios-glass-strong rounded-3xl p-6 sm:p-8 border border-cyan-400/35">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </section>
+
+      <!-- VISTA 3: ¿QUÉ ES EL MAPA DE LA CONCIENCIA? -->
+      <section id="view-que-es" class="hidden max-w-5xl mx-auto animate-ios-card">
+        <div id="section-que-es-container" class="ios-glass-strong rounded-3xl p-6 sm:p-8 border border-cyan-400/35">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </section>
+
+      <!-- VISTA 4: QUÉ NO ES EL MAPA DE LA CONCIENCIA -->
+      <section id="view-que-no-es" class="hidden max-w-4xl mx-auto animate-ios-card">
+        <div id="section-que-no-es-container" class="ios-glass-strong rounded-3xl p-6 sm:p-8 border border-cyan-400/35">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </section>
+
+      <!-- VISTA 5: MIS NOTAS Y ESTUDIOS PERSONALES -->
+      <section id="view-notas" class="hidden max-w-5xl mx-auto animate-ios-card">
+        <div class="ios-glass-strong rounded-3xl p-6 sm:p-8 border border-cyan-400/35">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-cyan-400/20">
+            <div>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-cyan-300 tracking-wide">
+                Mis Notas, Reflexiones y Estudios
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                Agrega tus propias observaciones, calibraciones personales, citas de libros o casos de estudio asociados a cualquier nivel de conciencia.
+              </p>
+            </div>
+            <button id="btn-new-note-focus" type="button" class="ios-btn px-4 py-2.5 rounded-2xl bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm shadow-[0_0_20px_rgba(0,255,255,0.4)] shrink-0">
+              + Escribir Nueva Nota
+            </button>
+          </div>
+
+          <!-- Formulario para agregar / editar nota -->
+          <form id="note-form" class="mt-5 p-4 sm:p-5 rounded-2xl bg-slate-950/70 border border-cyan-400/30 space-y-4">
+            <input type="hidden" id="note-edit-id" value="" />
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-medium text-cyan-200 mb-1">Título de la nota o estudio</label>
+                <input id="note-title" type="text" required placeholder="Ej: Reflexión sobre el tránsito del Miedo (100) al Coraje (200)..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-400/30 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-cyan-200 mb-1">Nivel Asociado</label>
+                <select id="note-level-select" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-400/30 text-sm text-cyan-100 focus:outline-none focus:border-cyan-400">
+                  <option value="general">General / Todo el Mapa</option>
+                  <!-- Opciones pobladas por JS -->
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-cyan-200 mb-1">Contenido del estudio / apunte</label>
+              <textarea id="note-content" rows="4" required placeholder="Escribe aquí tu análisis, ejemplos prácticos, citas o conclusiones..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900/90 border border-cyan-400/30 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"></textarea>
+            </div>
+
+            <div class="flex items-center justify-end gap-2.5">
+              <button id="btn-cancel-note-edit" type="button" class="hidden ios-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-medium">
+                Cancelar Edición
+              </button>
+              <button type="submit" class="ios-btn px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-semibold text-xs sm:text-sm shadow-[0_0_15px_rgba(0,255,255,0.35)]">
+                Guardar Nota en mi Cuaderno
+              </button>
+            </div>
+          </form>
+
+          <!-- Filtro y Buscador de Notas -->
+          <div class="mt-6 flex flex-col sm:flex-row gap-3">
+            <input id="notes-search-input" type="text" placeholder="Buscar en mis notas y estudios..." class="flex-1 px-4 py-2 rounded-xl bg-slate-900/80 border border-cyan-400/25 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400" />
+            <select id="notes-filter-level" class="px-3.5 py-2 rounded-xl bg-slate-900/80 border border-cyan-400/25 text-xs sm:text-sm text-cyan-100 focus:outline-none focus:border-cyan-400">
+              <option value="all">Todos los niveles</option>
+              <option value="general">General / Todo el Mapa</option>
+            </select>
+          </div>
+
+          <!-- Lista de Notas Guardadas -->
+          <div id="notes-list-container" class="mt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Renderizado dinámicamente -->
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Pie de página discreto con firma solicitada -->
+    <footer class="mt-10 pt-4 border-t border-cyan-400/15 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <p>Basado en la obra de David R. Hawkins • El Mapa de la Conciencia®</p>
+      <p class="font-display tracking-widest text-cyan-400/80">By: YasmaStark</p>
+    </footer>
+
+  </div>
+
+  <!-- MODAL ESTILO iOS PARA CREAR NUEVO NIVEL O SECCIÓN PERSONALIZADA -->
+  <div id="new-item-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="ios-glass-strong w-full max-w-lg rounded-3xl p-6 border border-cyan-400/50 animate-ios-card">
+      <div class="flex items-center justify-between pb-3 border-b border-cyan-400/20">
+        <h3 class="font-serif text-lg font-bold text-cyan-300">Agregar Nuevo Nivel o Tema</h3>
+        <button id="btn-close-new-modal" type="button" class="w-8 h-8 rounded-full bg-slate-800/80 text-slate-300 hover:text-white flex items-center justify-center">
+          ✕
+        </button>
+      </div>
+
+      <form id="new-level-form" class="mt-4 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-medium text-cyan-200 mb-1">Nombre del Nivel / Concepto</label>
+            <input id="new-lvl-name" type="text" required placeholder="Ej: Serenidad / Compasión" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-cyan-400/30 text-sm text-white focus:outline-none focus:border-cyan-400" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-cyan-200 mb-1">Calibración (Nº)</label>
+            <input id="new-lvl-cal" type="text" required placeholder="Ej: 520" class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-cyan-400/30 text-sm font-display text-cyan-300 focus:outline-none focus:border-cyan-400" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-cyan-200 mb-1">Color Neón</label>
+            <div class="flex items-center gap-2">
+              <input id="new-lvl-color" type="color" value="#00ffff" class="w-10 h-10 rounded-xl bg-transparent border-0 cursor-pointer" />
+              <span id="new-lvl-color-hex" class="text-xs font-mono text-cyan-200">#00ffff</span>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-cyan-200 mb-1">Zona Energética</label>
+            <select id="new-lvl-zone" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-cyan-400/30 text-xs sm:text-sm text-white focus:outline-none focus:border-cyan-400">
+              <option value="poder">Poder / Expandido (200+)</option>
+              <option value="fuerza">Fuerza / Contraído (&lt;200)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-cyan-200 mb-1">Puntos explicativos (uno por línea)</label>
+          <textarea id="new-lvl-points" rows="4" required placeholder="Escribe cada característica o explicación en una línea nueva..." class="w-full px-3.5 py-2 rounded-xl bg-slate-900 border border-cyan-400/30 text-sm text-white focus:outline-none focus:border-cyan-400"></textarea>
+        </div>
+
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" id="btn-cancel-new-modal" class="ios-btn px-4 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-medium">
+            Cancelar
+          </button>
+          <button type="submit" class="ios-btn px-5 py-2 rounded-xl bg-cyan-400 text-slate-950 font-semibold text-xs sm:text-sm shadow-[0_0_15px_rgba(0,255,255,0.4)]">
+            Crear Nivel
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN ESTILO iOS (Sin usar confirm() ni alert() nativos) -->
+  <div id="ios-confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+    <div class="ios-glass-strong w-full max-w-sm rounded-3xl p-6 border border-cyan-400/40 text-center animate-ios-card">
+      <h3 id="confirm-title" class="font-serif text-lg font-bold text-white">¿Confirmar acción?</h3>
+      <p id="confirm-message" class="text-xs sm:text-sm text-slate-300 mt-2">Esta acción actualizará los datos guardados.</p>
+      <div class="mt-5 grid grid-cols-2 gap-3">
+        <button id="confirm-cancel-btn" type="button" class="ios-btn py-2.5 rounded-2xl bg-slate-800 text-slate-200 text-xs sm:text-sm font-medium">
+          Cancelar
+        </button>
+        <button id="confirm-ok-btn" type="button" class="ios-btn py-2.5 rounded-2xl bg-rose-500 text-white text-xs sm:text-sm font-semibold shadow-[0_0_15px_rgba(244,63,94,0.45)]">
+          Confirmar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * DATOS COMPLETOS E ÍNTEGROS DEL MAPA DE LA CONCIENCIA® DE DAVID R. HAWKINS
+     * (Preservando exactamente cada palabra, cita y punto proporcionado)
+     * ============================================================================
+     */
+    const DEFAULT_DATA = {
+      conciencia: {
+        title: "Qué es la conciencia",
+        quotes: [
+          {
+            text: "La conciencia es ilimitada, omnipresente, un campo de energía universal, y también es la onda portadora y depósito de toda la información disponible en el universo. Y lo que es más importante, es la esencia misma y el sustrato de la capacidad de conocer o experimentar. Todavía de manera más crítica, la conciencia es la cualidad irreductible y primaria de toda existencia.",
+            author: "-David R. Hawkins, Verdad Frente a Falsedad."
+          },
+          {
+            text: "La conciencia en sí misma es como una pantalla de cine sobre la cual, aquello que es cambiante, es experimentado. Es el ir y venir, el flujo y el movimiento de lo que está ocurriendo y desenvolviéndose. Y podemos notar el movimiento porque la base en donde este ocurre es inmutable, no cambia. Es debido a que la pantalla de cine está quieta que podemos ver el movimiento de la película.",
+            author: "-David R. Hawkins, A-01 Stress."
+          }
+        ]
+      },
+      queEsElMapa: {
+        title: "¿Qué es el Mapa de la Conciencia®?",
+        points: [
+          "El mapa es una visión de la vida, una visión del mundo",
+          "Los niveles de consciencia son la filosofía Perenne descrita a través de la historia.",
+          "Los niveles son al mismo tiempo estados emocionales, intelectuales y espirituales.",
+          "Estos campos de energía son portales, son formas en las que vemos el mundo. Es el color de los anteojos que nos ponemos.",
+          "Son niveles progresivos de poder dentro del campo de la conciencia. Cuanto más alto, más poder. Debajo de 200 son todos niveles de debilidad. Arriba de 200 son niveles de poder.",
+          "También, son niveles progresivo de amor. Cómo un termómetro, indican más o menos amor.",
+          "También, son niveles de verdad. Las energías que calibran por encima de 200 indican “verdadero” y las que calibran por debajo de 200 son “falsas” (“no verdaderas”).",
+          "También, son grados en los que la presencia de Dios se refleja conscientemente en la vida.",
+          "El nivel de 200 es la línea crítica que separa las influencias positivas y negativas de la vida. Es el nivel de la integridad.",
+          "Todo debajo de 200 representa la fuerza: por ejemplo, tratar de forzar a otros a que vean la vida a tu manera, fuerza por la intimidación, fuerza por la demostración (como el Ku Klux Klan).",
+          "Las cifras de la calibración no representan una progresión aritmética, sino logarítmica, Así, el nivel 300 no tiene el doble de amplitud que el 150; es 10 elevado a 300 (10³⁰⁰). Un incremento de unos pocos puntos representa un gran avance en el poder; a medida que ascendemos por la escala, la tasa de incremento del poder es enorme.",
+          "El mapa es una forma de describir el ego.",
+          "La cima de la escala es la iluminación, la presencia absoluta de Dios (ej: Buda, Jesús y Krishna calibraron en 1000)",
+          "El fondo de la escala es el egocentrismo en su expresión más profunda (ej: Bin Laden calibró en 70).",
+          "Todos los niveles por debajo de 200 destruyen la vida tanto del individuo como de la sociedad en general; todos los niveles superiores a 200 son expresiones constructivas de poder.",
+          "Arriba de 200, te fortaleces, debajo te debilitas.",
+          "La calibración denota la presencia de Dios o la presencia de amor.",
+          "Al describir las correlaciones emocionales de los campos energéticos de la conciencia, conviene recordar que raras veces se manifiestan como estados puros en un individuo. Los niveles de conciencia siempre están mezclados; una persona puede operar a un nivel en un área de la vida y a otro muy distinto en otra área. El nivel general de conciencia del individuo es la suma de los efectos totales de estos distintos niveles.",
+          "El mapa puede ser leído análogamente como un termómetro. No es que debajo de 200 es una realidad y arriba otra. El mapa parece denotar malo vs bueno, pero no es el caso. El caso es que, por ejemplo, el agua sigue siendo agua sea hielo, líquido o vapor. Lo único que cambia es la temperatura. Arriba de 100 grados el agua cambia de cualidad, es vapor. Abajo de esa temperatura, vuelve a ser líquida, pero sigue siendo agua. En 0 grados centígrados se convierte en sólido, hielo. Entonces no se puede decir que el vapor es lo opuesto al hielo o que el hielo es lo opuesto al vapor, a medida que la temperatura aumenta o decrece, la cualidad cambia. Lo mismo con la luz en una habitación. No hay dos cosas diferentes: luz y oscuridad. Hay luz intensa, y a medida que la luz se hace más baja y es cada vez más difícil de ver, nosotros decimos que está oscuro o hay oscuridad. Hay una sola variable: la luz. El amor de Dios es como luz, arriba de la escala es intenso y abajo disminuye. Cuando esto pasa, la emoción humana que acompaña este descenso recorre también todo un panorama. Desde la extática serenidad y paz de Dios hasta que llegamos debajo de 200 donde vemos las emociones que clásicamente han sido denotadas como negativas y dolorosas."
+        ],
+        notaDebajo200: "Los niveles debajo de 200 Son todas posiciones vulnerables, posturas de víctima, porque todas proyectan la felicidad como fuera de uno mismo. Uno cede su poder. De esta forma, la fuente de significado, la fuente de poder, de felicidad, de valor, está afuera en el mundo. En todos estos niveles, la vida se experimenta como estresante. La programación cultural, las creencias, las actitudes, las expectativas, el contexto y significado, la forma de ser con la vida que surge de estos niveles, hace que la vida sea estresante. Estas posiciones surgen de la carencia, porque si algo \"está afuera\" significa que es algo que tengo que obtener. Si es algo que tengo que obtener, significa que me falta y que algo me separa de ello. Entonces, convivir en ese tipo de mundo es siempre vivir en el peligro, bajo amenaza, porque algo fuera de ti mismo puede ser negado o arrebatado. Es el mundo del victimismo porque hemos cedido nuestro poder al mundo. Decimos que la fuente de felicidad está afuera."
+      },
+      queNoEsElMapa: {
+        title: "Qué NO es el Mapa de la Conciencia®",
+        points: [
+          "Los niveles de conciencia no son ni mejores ni peores.",
+          "No es un mapa de opuestos: bueno vs malo.",
+          "No es una jerarquía de valor o mérito, de éxito o de logro. Es como un prisma que divide la luz en múltiples colores, pero no significa que el ultravioleta es mejor que el azul o el verde. Los distintos colores son los niveles de conciencia."
+        ]
+      },
+      // Ordenados de arriba (700-1000) hacia abajo (20) tal como en la imagen de referencia
+      levels: [
+        {
+          id: "iluminacion",
+          name: "Iluminación",
+          calibration: "700 - 1000",
+          numericCal: 1000,
+          color: "#ff00aa",
+          zone: "poder",
+          chakraY: 34,
+          points: [
+            "Es el nivel de los grandes seres de la historia, los originadores de las pautas espirituales seguidas por incontables personas a lo largo de los siglos. Todos ellos se asocian a la divinidad.",
+            "Estos seres establecen campos de energía atractores que influyen en toda la humanidad.",
+            "Ya no existe la experiencia de un yo personal separado de los demás; más bien se produce una identificación del Ser con la Conciencia y la Divinidad.",
+            "Lo no manifestado se experimenta como el Ser que está más allá de la mente. Esta trascendencia del ego sirve de ejemplo a otros para enseñarles a conseguirla.",
+            "Es la cima de la evolución de la conciencia entre los humanos.",
+            "Las grandes enseñanzas elevan a las masas y hacen ascender el nivel de conciencia de toda la humanidad.",
+            "A esta visión se la llama gracia, y el regalo que trae es la paz infinita, descrita como inefable, más allá de las palabras.",
+            "En este nivel de realización, el sentido de la propia existencia trasciende todo tiempo e individualidad. Ya no hay ninguna identificación del \"yo\" con el cuerpo físico, y, por, lo tanto, su suerte ya no preocupa.",
+            "El yo vuelve a fundirse con el ser.",
+            "Es el nivel de la no dualidad o de la completa Unicidad. La conciencia no está localizada: está presente por doquier.",
+            "Este nivel de la gracia divina calibra hasta 1000, y es el más elevado alcanzado a lo largo de la historia conocida, a saber, por los grandes avatares: el señor Krishna, el señor Buda y el señor Jesucristo."
+          ]
+        },
+        {
+          id: "paz",
+          name: "Paz",
+          calibration: "600",
+          numericCal: 600,
+          color: "#a855f7",
+          zone: "poder",
+          chakraY: 34,
+          points: [
+            "Este campo energético está asociado a la experiencia designada con expresiones como trascendencia, autorrealización y conciencia de Dios.",
+            "Es muy raro, y solo lo alcanza una persona de cada diez millones.",
+            "Los individuos que llegan a este nivel suelen retirarse del mundo, puesto que el estado de dicha al que da lugar impide la actividad ordinario.",
+            "Aquí, a veces se describe que la percepción se produce a cámara lenta, suspendida en el tiempo y el espacio: nada es estacionario, todo está vivo y radiante. Aunque el mundo es el mismo que ven los demás, se vuelve fluido y evoluciona en una danza exquisitamente coordinada, cuya fuente y significado son abrumadores. Esta asombrosa revelación se produce de manera no racional y con un silencio infinito en la mente, que deja de conceptualizar. Lo que observa y lo observado asumen la misma identidad; el observador se disuelve en el paisaje y se convierte en lo observado. Todo está conectado por una Presencia cuyo poder es infinito, exquisito y delicado, y sin embargo, sólido como una roca."
+          ]
+        },
+        {
+          id: "alegria",
+          name: "Alegría / Amor Incondicional",
+          calibration: "540",
+          numericCal: 540,
+          color: "#8b5cf6",
+          zone: "poder",
+          chakraY: 52,
+          points: [
+            "A medida que el amor se vuelve más incondicional, se empieza a experimentar como alegría interna. No se trata de la alegría producto de un giro favorable de los acontecimientos, sino que es un acompañante constante de todas las actividades.",
+            "La alegría surge de dentro a cada momento de la existencia, y no de una fuente externa.",
+            "Es el nivel de los estudiantes espirituales avanzados.",
+            "La paciencia y la actitud positiva frente a la adversidad, cuando son prolongadas, corresponden a este campo energético; su marca distintiva es la compasión.",
+            "La persona en este nivel, camina por la calle meloso, ella ve la amorosidad que sostiene el mundo y a la humanidad, debajo de las aparentes trivialidades.",
+            "En este nivel el mundo se ve iluminado por la exquisita belleza y perfección de la creación. Todo ocurre sin esfuerzo, con sincronía, y el mundo y todo lo que contiene se ven como expresión del amor y de la divinidad."
+          ]
+        },
+        {
+          id: "amor",
+          name: "Amor",
+          calibration: "500",
+          numericCal: 500,
+          color: "#6366f1",
+          zone: "poder",
+          chakraY: 116,
+          points: [
+            "Por amor no debemos entender la emocionalidad o sentimentalismo que surge del apego, o lo que Hollywood llama amor: ese emocionalidad que surge de una propiedad posesiva de la otra persona. Ese control de ida y vuelta, las sutiles luchas de poder, el amor que sale de una canción que dice: \"si me dejas, moriré\". Todo esto surge de un apego que no tiene nada que ver con el amor.",
+            "En general, con la palabra amor se alude a un intenso estado emocional que combina la atracción física, la posesividad, el control, la adicción, el erotismo y la novedad. Suele ser frágil; crece y decrece en función de condiciones cambiantes. Cuando esta emoción se frustra, a menudo revela la ira y la dependencia subyacentes que enmascara. Suele decirse que el amor puede convertirse en odio, pero en tal caso es probables que se trata de sentimentalidad adictiva y no de amor; puede ser que nunca haya habido amor en una relación así, pues el odio surge del orgullo, no del amor.",
+            "Este nivel se caracteriza por el desarrollo de un amor incondicional, inmutable y permanente. No fluctúa, pues su fuente no depende de factores externos.",
+            "Amor es una forma de ser con la vida que nutre y apoya, que es por su propia naturaleza: perdonador.",
+            "Amar es relacionarse con el mundo de una manera amable, nutricia y servicial.",
+            "El amor no es intelectual y no procede de la mente, sino que emana del corazón.",
+            "Tiene la capacidad de elevar a otros y de alcanzar grandes logros por la pureza de sus motivos.",
+            "Es el comienzo de la revelación de alguna de las verdades de la vida, porque dentro del cerebro hay una liberación de endorfinas que permiten un cierta estado interno, permiten una forma de ser con uno mismo, con el propio cuerpo y con el mundo.",
+            "Ahora, el mundo comienza a parecer amoroso.",
+            "El amor es incluyente y expande progresivamente el sentido de identidad. Se enfoca en la bondad de la vida y en todas sus expresiones; aumenta lo positivo y disuelve la negatividad al recontextualizarla en lugar de atacarla.",
+            "En este nivel de desarrollo predomina la capacidad de discernir la esencia: uno se centra en el núcleo de un asunto. Al pasar por alto la razón, se reconoce al instante todo el problema y se produce una importante expansión del contexto, sobre todo en lo relacionado con el tiempo y el proceso. La razón solo lidia con particularidades, mientras que el amor se ocupa de totalidades.",
+            "Este es el nivel de la verdadera felicidad."
+          ]
+        },
+        {
+          id: "razon",
+          name: "Razón",
+          calibration: "400",
+          numericCal: 400,
+          color: "#3b82f6",
+          zone: "poder",
+          chakraY: 52,
+          points: [
+            "La inteligencia y la racionalidad saltan a primer plano cuando se trasciende la emocionalidad de los niveles inferiores.",
+            "La razón, es capaz de gestionar grandes cantidades de datos complejos y de tomar decisiones rápidas y correctas.",
+            "Es el nivel de la ciencia, de la medicina y en general de una mayor capacidad para la conceptualización y la comprensión.",
+            "Aquí, el conocimiento y la educación se consideran un capital.",
+            "La compresión y la información son las principales herramientas para conseguir la realización personal, que es la marca característica de este nivel.",
+            "Este es el nivel de los ganadores de los Premios Nobel, de los grandes estadistas y de los jueves del Tribunal Supremo.",
+            "Einstein, Freud y muchos otros grandes pensadores de la historia calibran en este nivel.",
+            "El fallo de este nivel consiste en la incapacidad de distinguir con claridad los símbolos de aquello que representan, y la confusión entre los mundos subjetivos y objetivo que limita la comprensión de la causalidad.",
+            "En este nivel es fácil que los árboles no dejen ver el bosque, obsesionarse con conceptos y teorías para acabar perdiendo el punto esencial.",
+            "Si bien la razón es muy eficaz en un mundo técnico dominado por la metodología lógica, paradójicamente, la razón misma es el principal obstáculo para alcanzar los niveles superiores de consciencia."
+          ]
+        },
+        {
+          id: "aceptacion",
+          name: "Aceptación",
+          calibration: "350",
+          numericCal: 350,
+          color: "#0ea5e9",
+          zone: "poder",
+          chakraY: 82,
+          points: [
+            "Aquí se produce una transformación muy importante, pues se entiende que uno es la fuente y el creador de las experiencias de su vida. Asumir esta responsabilidad, es lo que distingue a este grado de evolución, caracterizado por la capacidad de convivir en armonía con las fuerzas de la vida.",
+            "Se toma consciencia de que la fuente de la felicidad está dentro de uno. En este estado de evolución, nada de lo que está “fuera” tiene la capacidad de hacer feliz, y el amor no es algo que otra persona da o retira, sino algo que se genera dentro. Esto no sucede en los niveles inferiores.",
+            "Este nivel no debe confundirse con la pasividad, que es un síntoma de apatía.",
+            "Este nivel va acompañado de una calma emocional, y la percepción se amplía cuando se trasciende la negación. Entonces se ven las cosas sin distorsiones ni malentendidos.",
+            "El trabajo duro no causa incomodidad ni desaliento. Los objetivos a largo plazo adquieren prioridad sobre los de corto plazo.",
+            "La autodisciplina y la maestría son rasgos prominentes.",
+            "Se honra la igualdad. Surge la pluralidad social como forma de resolución de problemas.",
+            "Una persona que ha alcanzado este nivel de conciencia, que se ha apropiado nuevamente del poder sobre su vida, se da cuenta que, sin importar donde la pongan, se las va a arreglar con los recursos disponibles. A esa persona, la pones en una isla desierta, volves un año después, y ya tiene una casa en el árbol y recursos para alimentarse. Pones a esa persona en una cárcel, y escribirá una novela o estudiará una carrera universitaria.",
+            "Esta persona es adecuada y tiene confianza. Queremos que una persona así vaya a negociar los grandes contratos, porque esta persona es capaz de aceptar el lado positivo, el lado negativo y las realidades de la vida. Y puede aceptar su propia limitación. Una persona en el orgullo (175) no puede aceptar que es limitada, y tiene que actuar desde una posición orgullosa, de macho.",
+            "La persona en la Aceptación, cuando la compañía le dice: \"Nos gustaría que vayas a Venezuela a cerrar este trato\", siendo adecuado y con confianza podría decir: \"Sabes... la verdad no me va tan bien con esa compañía y no me llevo bien con ese hombre en particular. Me iría mucho mejor en Bélgica, Puedo vender el doble allí. ¿Por qué no dejas que vaya Jim a Venezuela?\". Tiene la voluntad de aceptar cómo funciona el mundo. Estas personas no entran en la indignación."
+          ]
+        },
+        {
+          id: "voluntad",
+          name: "Voluntad",
+          calibration: "310",
+          numericCal: 310,
+          color: "#06b6d4",
+          zone: "poder",
+          chakraY: 82,
+          points: [
+            "Moviéndonos hacia la Voluntad, agregamos algo más al proceso que experimentamos en la consciencia: agregamos la intención. Significa una unión, una alineación y un acuerdo con la vida. Es un sí a la vida.",
+            "Este nivel puede considerarse la puerta de acceso a los niveles superiores.",
+            "En el nivel neutral los trabajos se hacen de forma adecuada, pero en el de la voluntad se hacen bien y es común conseguir éxito en todos los empeños.",
+            "El crecimiento es rápido; son las persona elegidas para los ascensos.",
+            "Por debajo de 200 la mentalidad suele ser cerrada, pero en 310 se produce una gran apertura.",
+            "Estos individuos son amistosos y el éxito económico y social los acompaña.",
+            "Esta persona comienza a ver el mundo como amigable. Están dispuestos a realizar cualquier trabajo si tienen que hacerlo, a desarrollar su carrera profesional o a trabajar como autónomos. No se sienten degradados por los trabajos poco cualificados ni por empezar desde abajo.",
+            "Son personas serviciales y contribuyen al bien de la sociedad.",
+            "Se disfruta de un autoestima elevada, reforzada por el feedback positivo de la sociedad en forma de reconocimiento, aprecio y recompensas.",
+            "Hay una gran capacidad de recuperación ante la adversidad y de aprender de las experiencias.",
+            "Son personas que tienden a autocorregirse y son excelentes estudiantes."
+          ]
+        },
+        {
+          id: "neutralidad",
+          name: "Neutralidad",
+          calibration: "250",
+          numericCal: 250,
+          color: "#00ffff",
+          zone: "poder",
+          chakraY: 116,
+          points: [
+            "El estado neutro permite ser flexible y estar libre de juicios, lo que lleva a una evaluación realista de los problemas.",
+            "En este nivel hay mucho más poder que en las posiciones inferiores. Además, el poder aquí se usa de forma constructiva.",
+            "Las personas neutras disfrutan de una sensación de bienestar.",
+            "La marca de este nivel es la capacidad de vivir con confianza en el mundo.",
+            "Es el nivel de la seguridad; es fácil llevarse con ellas porque no les interesa el conflicto, la competición, ni la culpa.",
+            "La persona en neutralidad abandona muchas de las posiciones (puntos de vista) que en una persona en orgullo hace que su vida sea un infierno, porque está siempre a la defensiva debido a su sentido de importancia y su sensación de siempre tener razón (la posición del ateo y del fanático).",
+            "Empieza a trascender su vulnerabilidad del mundo. Se empieza a liberar. Ese “estar todo bien” con el mundo se expresa así: una persona de camino a una entrevista de trabajo diría \"si consigo este trabajo será grandioso y si no también estará bien porque hay otras oportunidades de trabajo que me gustaría evaluar\". Entonces, no se encierra y no pone su supervivencia en algo en particular. Empieza a apropiarse de que el poder esta dentro de uno."
+          ]
+        },
+        {
+          id: "coraje",
+          name: "Coraje",
+          calibration: "200",
+          numericCal: 200,
+          color: "#10b981",
+          zone: "poder",
+          isThreshold: true,
+          chakraY: 150,
+          points: [
+            "Es el nivel del empoderamiento.",
+            "Es la zona de la exploración, del logro, de la fortaleza y de la determinación.",
+            "El coraje implica estar dispuesto a probar cosas nuevas, a lidiar con los cambios y los desafíos de la vida.",
+            "Aquí se dispone de energía para aprender una nueva profesión.",
+            "Se es capaz de afrontar temores o defectos de carácter, y de crecer a pesar de ellos.",
+            "La persona que está en el nivel de coraje ve un mundo de desafíos, de crecimiento y oportunidad. Un mundo excitante y divertido. Un lugar en el que es agradable estar vivo. Esa misma persona abre el diario y ve todas las tremendas oportunidades para que el hombre resuelva sus problemas. En este nivel tenemos problemas y ganas de resolverlos, deseamos intentar hacerlo.",
+            "La persona se empieza a preguntar ¿dónde puedo encajar, dónde puedo empezar a expresarme y experimentar algunas de estas oportunidades?",
+            "El Dios de este nivel, es el dios de la mente abierta. Aquello que es estresante en los niveles inferiores se vuelve, quizás, un objeto de curiosidad, de oportunidad y de crecimiento aquí en el coraje.",
+            "Desde el Coraje hacia a arriba, comenzamos a experimentar la vida de una forma positiva.",
+            "Es el nivel de la integridad."
+          ]
+        },
+        {
+          id: "orgullo",
+          name: "Orgullo",
+          calibration: "175",
+          numericCal: 175,
+          color: "#84cc16",
+          zone: "fuerza",
+          chakraY: 150,
+          points: [
+            "En contraste con los campos de energía inferiores, las personas se sienten positivas cuando alcanzan este nivel.",
+            "Hay un aumento del autoestima que es un bálsamo para todo el dolor experimentado en los niveles inferiores de conciencia.",
+            "Tiene buena reputación y cuenta con el beneplácito social. Sin embargo, es suficientemente negativo como para permanecer debajo del nivel crítico de 200.",
+            "Aunque nos gusta verlo como constructivo, en esencia es destructivo. Porque el orgullo es negación. Su expresión es de arrogancia y desprecio.",
+            "Es vulnerable y mantiene una actitud defensiva porque depende de las condiciones externas, sin las cuales, puede revertir rápidamente a un nivel inferior.",
+            "El proceso en la consciencia es de inflación.",
+            "La persona orgullosa se vuelve polarizada en sus posicionamientos. Su postura es la correcta. Vive en un mundo de bien y mal, de correcto e incorrecto. Es un mundo de ganar-perder.",
+            "Hay siempre estrés en esa persona porque ven todas las relaciones, interacciones y transacciones en términos de ganar/perder. Y el ganar/perder tiene que ver con el estatus. Tiene que ver con la propiedad.",
+            "Esa persona cuando lee el diario está viendo el estatus de todas las cosas. El estatus de las personas sobre las que están leyendo. Cuando camina por la calle no ve más que símbolos de estatus, las etiquetas en la ropa, los autos, las localidades. Todo se vuelve estatus. Están muy interesados sobre quien sos solo desde ese punto de vista: tus posesiones, títulos, etc.",
+            "El ser humano suele morir por orgullo.",
+            "El lado oscuro del orgullo es la arrogancia y la negación, que impiden el crecimiento.",
+            "El orgullo constituye un notable obstáculo para la adquisición de poder real."
+          ]
+        },
+        {
+          id: "enojo",
+          name: "Enojo / Ira",
+          calibration: "150",
+          numericCal: 150,
+          color: "#a3e635",
+          zone: "fuerza",
+          chakraY: 150,
+          points: [
+            "La persona que a través de la frustración se mueve hacia el enojo, empieza a experimentar el mundo como irascible. Están llenos de resentimiento, hirviendo con odio y agravios, queja e injusticias.",
+            "La ira puede conducir a acciones destructivas o constructivas.",
+            "A medida que las personas salen de la apatía y de la pena para superar el miedo como estilo de vida, empieza a querer cosas; el deseo lleva a la frustración, que a su vez desemboca en la ira. Así, la ira puede convertirse en el punto de apoyo que catapulta a los oprimidos hacia la libertad. La furia a las injusticias sociales, a la victimización y a la desigualdad ha creado grandes movimientos que han cambiado la estructura social.",
+            "A menudo, la ira se expresa como resentimiento y revancha",
+            "Lo que pasa con esta persona es que la energía suprimida del enojo está lista para saltar en cualquier evento.",
+            "Ven el mundo como competitivo.",
+            "Esta persona, por el tipo de anteojos que viste, cuando abre el diario su estómago se retuerce con ira e indignación sobre los eventos que leen. Mientras caminan por la calle ven muchas cosas por las que enojarse, todas las condiciones. Las condiciones de los carteles, de las calles, ven a los niños y los enoja, ven a los viejos y piensan sobre su condición y se enojan. Viven en un mundo de injusticia e indignación. Si venden autos usados, y alguien mas abre un negocio de autos usados cerca, lo consideran como competencia y lo ven como pérdida.",
+            "Viven en un mundo de ganador/perdedor. Por eso su estómago está siempre tenso. No se han movido a un nivel superior de armonía y cooperación. Consecuentemente, no ven que cuanto más negocios de autos usado haya es mejor para el negocio en general. Entonces el mundo se convierte en un lugar amenazador. El Dios de ese mundo sería el dios de la guerra.",
+            "Estas son personas combativas, son testarudos y soberbios. Ese enojo está listo para brotar hacia afuera. El mundo es muy estresante por el enojo suprimido. Alguien toca su auto en el estacionamiento y el enojo sale afuera, surge el insulto, surge la amenaza de la demanda legal, desde el enojo.",
+            "La frustración es el resultado de exagerar la importancia de los deseos."
+          ]
+        },
+        {
+          id: "deseo",
+          name: "Deseo",
+          calibration: "125",
+          numericCal: 125,
+          color: "#eab308",
+          zone: "fuerza",
+          chakraY: 182,
+          points: [
+            "Es el campo de energía del querer.",
+            "Resulta evidente que es un estado de mayor energía que la apatía o la pena, porque para “conseguir algo” primero hay que tener energía para “quererlo”.",
+            "El deseo motiva grandes áreas de la actividad humana, incluso la economía.",
+            "El deseo nos lleva a dedicar grandes esfuerzo a conseguir objetivos o recompensas. El hambre de dinero, prestigio o poder dirige las vidas de muchos de los que se han elevado por encima del miedo como motivo existencial predominante.",
+            "El anhelo de aprobación sexual ha creado toda la industria de la cosmética y de la moda.",
+            "El deseo guarda relación con la acumulación y la avaricia.",
+            "Es insaciable, porque es un campo energético continuo, de modo que, en cuanto conseguimos satisfacer un deseo, surge el siguiente.",
+            "Cuando apareció la televisión popular, las personas comenzaron a ver lo que otras personas tenían, lo que surgió de eso fue el deseo. Esto es especialmente cierto en los sectores sociales bajos, habituados a la apatía y desesperanza, como en el tercer mundo, En el campo emocional, el deseo se siente como el querer, el ansia, el anhelo, el antojo. Esto se expresa a su nivel máximo en las adiciones.",
+            "El proceso que ocurre en la consciencia es de atrapamiento o esclavitud. Porque cuando deseas algo empiezas a quererlo y entonces experimentas este mundo como frustrante. El estrés que esta persona experimenta es la infinita frustración. Es la persona que nunca está satisfecha. Sin importar lo que obtengan, siempre quieren algo más. Si consiguen sus deseos, surgen otros deseos. Entonces, mientras caminan por la calle ven todas las cosas que quieren, ven los autos que quieren, ven el tipo de apariencia que quieren, los lugares en los que quieren vivir. Mientras ojean el diario ven todas las cosas que quieren y quieren cambiar. Quieren cambiar el mundo. Entonces hay una adicción infinita al tener. Un estrés infinito.",
+            "El deseo puede convertirse en el trampolín que proyecte a niveles superiores de conciencia."
+          ]
+        },
+        {
+          id: "miedo",
+          name: "Miedo",
+          calibration: "100",
+          numericCal: 100,
+          color: "#f59e0b",
+          zone: "fuerza",
+          chakraY: 182,
+          points: [
+            "La persona que vive desde el campo de energía suprimida del miedo, está mirando a la vida llena de preocupación y ansiedad, experimentan la vida como aterradora o pavorosa.",
+            "La persona que está en el campo del miedo, ve, crea y experimenta temor. Abre el mismo diario, y ve lo aterrador que es este mundo: matanzas, asesinatos, robos, guerra y bombardeos. Camina por la calle y ve las chances de tener accidentes, ve que las personas pueden torcerse el tobillo en el cordón, piensan que debe haber señales de precaución en todos lados, la persona que ve el mundo como aterrador cierra todo con doble traba. El miedo viene de adentro y se proyecta en el mundo de apariencia aterradora.",
+            "Uno empieza a darse cuenta que el ser miedoso se puede adjuntar a todo y cualquier cosa de tu vida. Amas a tu madre, surge el miedo ¿Que pasa si la pierdo? Amas a tu amigo, surge el miedo a la muerte, la enfermedad. Amas el dinero, surge el miedo a la falta de dinero, el miedo a la pérdida o de ser acusado de ser codicioso. Sin importar lo que pienses, el miedo puede ser apegado a eso.",
+            "La persona miedosa adjunta el miedo a todo. Todo lo que viene a la mente entra al campo energético del miedo y entonces se colorea con miedo. Un miedo a la vida misma. Como dice la canción \"miedo de vivir, miedo a morir\". Este campo de miedo a contaminado todo. Toda tu experiencia entra al campo del miedo y todo en mi vida empieza ser miedoso: el futuro, la vejez, la economía, las relaciones. que le pasara a mi cuerpo, a mi familia, al mundo.",
+            "La expansión del miedo no cambia el hecho de que es miedo. Glamorizarlo o hacerlo sonar dramático no cambia el hecho de que es solo miedo. El miedo a una aniquilación nuclear o de guerras intergalácticas no es diferente del miedo del niño a la oscuridad o el miedo a que un perro pueda morderlo.",
+            "Como el mundo nos domina prácticamente a través del miedo, a medida que aprendes a no ser acorralado por el, empezás a trascender el mundo. Empezamos a dejar de ser víctimas. Porque realmente.... ¿Cómo puede amenazarte el mundo si no es a través del miedo? Cortarte la cuenta del banco, ser auditado, despedirte. El arma en tu cabeza es siempre la misma: el miedo. El miedo a perder una parte de tu cuerpo, etc. No hay fin para el número de miedos. Pero si hay un fin a ser miedoso. Hay un fin a ser víctima del miedo. Hay un fin a tenerle miedo al miedo. ¿Cómo empezar a sentirte mejor acerca de ti mismo? Cuando te das cuenta que no eres más la pequeña víctima, ¿quién está a efecto del miedo?",
+            "El miedo dirige buena parte del mundo, provoca una actividad incesante. El miedo a los enemigos, a la vejez o a la muerte, al rechazo y una multitud de miedos sociales son los motivadores básicos de la mayoría de la gente.",
+            "El temor es la herramienta de control favorita de los agentes opresores y totalitarios.",
+            "El miedo limita el crecimiento de la personalidad y conduce a la inhibición. Como hace falta energía para elevarse por encima del temor, los oprimidos son incapaces de alcanzar un nivel superior sin ayuda."
+          ]
+        },
+        {
+          id: "dolor",
+          name: "Dolor, pena",
+          calibration: "75",
+          numericCal: 75,
+          color: "#fb923c",
+          zone: "fuerza",
+          chakraY: 182,
+          points: [
+            "Este es el nivel de la tristeza, la pérdida y el desánimo. La mayoría lo ha experimentado en algún periodo de la existencia.",
+            "Los que se quedan en este nivel viven una vida de constantes lamentos y depresión.",
+            "Es el nivel del luto, el duelo y el remordimiento por el pasado; también de los perdedores habituales y de esos jugadores crónicos que aceptan el fracaso como parte de su estilo de vida, lo que a menudo los lleva a perder empleos, amigos, familia u oportunidades, además del dinero y la salud.",
+            "Es una estado en el que se puede expresar las emociones.",
+            "Las grandes pérdidas sufridas al comienzo de la vida nos hacen proclives a la aceptación pasiva de la pena en una fase posterior, como si el dolor fuera el precio de estar vivos.",
+            "El dolor tiene ciertos propósitos biológicos. La expresión del dolor, como el llanto del niño que atrae a la madre o el aullido del perro, tiene el sentido biológico de pedir ayuda.",
+            "Parte del síndrome de la pena es que cualquier pérdida se considera irremplazable. Se produce una generalización, de modo que la pérdida de un ser querido se equipara con la del amor mismo.",
+            "Quienes están en estos campos de energía está viendo el pasado y ven la vida llena de remordimiento y pérdida. Experimentan un mundo triste.",
+            "La persona que está triste, camina por la calle y experimenta tristeza, su percepción es de tristeza. Cuando abren el diario ven todo lo triste sobre el mundo, cuando caminan por la calle ven la tristeza en la condición del hombre, ven la basura en la calle y los pone tristes, ven a la gente vieja y piensan que triste es envejecer. Miran a los chicos y siente lástima por ellos: que triste el mundo en el que tiene que crecer. Hay tanto dolor que todo da lástima."
+          ]
+        },
+        {
+          id: "apatia",
+          name: "Apatía",
+          calibration: "50",
+          numericCal: 50,
+          color: "#f97316",
+          zone: "fuerza",
+          chakraY: 212,
+          points: [
+            "Este nivel se caracteriza por la pobreza, la desesperación y la desesperanza.",
+            "La vida es patética.",
+            "La apatía es una estado de indefensión; sus víctimas, necesitadas en todos sus sentidos, no solo carecen de recursos, sino de la energía para procurarse las cosas que estan asu disposicion. Sin voluntad de vivir, ni siquiera les queda la suficiente energía para tragar el alimento que se les ofrece.",
+            "Este es el nivel de los sintechos y de los olvidados de la sociedad. También es la suerte de muchos ancianos.",
+            "Los apáticos son dependientes y resultan “pesados”, una carga para quienes los rodean.",
+            "La persona que ve el mundo desde la apatía, ve un mundo de desesperanza.",
+            "Hay una pérdida de energía.",
+            "Una persona que camina por la calle, que vive en este campo de energía, ve todo como desesperanzador. Abre el diario, y ve desesperanza, la condición humana no tiene cura, camina por la calle mira a la gente vieja y ve cuán desesperada es su condición. Ven a los niños y ven con desesperanza el mundo en él van a crecer."
+          ]
+        },
+        {
+          id: "culpabilidad",
+          name: "Culpabilidad",
+          calibration: "30",
+          numericCal: 30,
+          color: "#ef4444",
+          zone: "fuerza",
+          chakraY: 212,
+          points: [
+            "Es odio dirigido hacia uno mismo.",
+            "La culpa, tan usada en nuestra sociedad para manipular y castigar, se manifiesta en una variedad de expresiones, como el remordimiento, la auto recriminación, el masoquismo y todos los síntomas del victimismo.",
+            "La culpa inconsciente produce enfermedades psicosomáticas, tendencia a sufrir accidentes y conductas suicidas.",
+            "Muchas personas tratan desesperadamente de escapar de la culpa negándola con una conducta amoral.",
+            "Cuando domina la culpa, se está preocupado por el “pecado”. Está actitud emocional de intolerancia suele ser explotada por los demagogos religioso para imponer coerción y control.",
+            "La culpa provoca furia, que a menudo se expresa matando.",
+            "En la pena capital, la muerte del reo gratifica a una población devastada por la culpa.",
+            "Experiencia de la vida es que es destructiva. Lo que se ve, es un mundo de sufrimiento."
+          ]
+        },
+        {
+          id: "verguenza",
+          name: "Vergüenza",
+          calibration: "20",
+          numericCal: 20,
+          color: "#ff003c",
+          zone: "fuerza",
+          chakraY: 212,
+          points: [
+            "El nivel de vergüenza está peligrosamente próximo a la muerte, que puede ser elegida por vergüenza y tomar la forma de un suicidio consciente; también puede tomar una forma más sutil al no dar los pasos necesarios para prolongar la vida.",
+            "En este nivel es común la muerte por un accidente evitable.",
+            "Cuando sentimos vergüenza, bajamos la cabeza y desaparecemos, deseamos ser invisibles.",
+            "El destierro es el acompañante tradicional de la vergüenza, y en las sociedades primitivas de las que todos venimos, equivalía a la muerte.",
+            "Las primeras experiencias de la vida que producen vergüenza, como el abuso sexual, alteran la personalidad para siempre, a menos que estos problemas se resuelvan en terapia.",
+            "La vergüenza, como decía Freud, produce neurosis. Destruye la salud emocional y psicológica y, como consecuencia de la baja autoestima, provoca propensión a las enfermedades físicas.",
+            "La personalidad caracterizada por la vergüenza es tímida, retraída e introvertida.",
+            "Ciertos individuos centrados en la vergüenza la compensan con perfeccionismo y rigidez, y se vuelven compulsivos e intolerantes.",
+            "Los asesinos en serie a menudo actúan a partir del moralismo sexual, con la justificación de castigar a las mujeres “malas”.",
+            "Algunos ejemplos notorios son los extremistas morales que forman grupos de vigilancia y proyectan su vergüenza inconsciente en los demás, para sentirse justificados al atacarlos."
+          ]
+        }
+      ],
+      notes: []
+    };
+
+    const STORAGE_KEY = "hawkins_consciousness_map_v1";
+
+    // Estado global de la aplicación
+    let appData = loadData();
+    let activeTab = "escala";
+    let selectedLevelId = "coraje"; // Inicia en el nivel crítico 200 (Coraje)
+    let isEditMode = false;
+    let pendingConfirmAction = null;
+
+    /**
+     * Carga datos desde localStorage o clona DEFAULT_DATA
+     */
+    function loadData() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && Array.isArray(parsed.levels)) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.error("Error leyendo localStorage:", e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    /**
+     * Guarda estado en localStorage y muestra toast sutil
+     */
+    function saveData(toastMsg = "Cambios guardados") {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+        if (toastMsg) showToast(toastMsg);
+      } catch (e) {
+        console.error("Error guardando en localStorage:", e);
+      }
+    }
+
+    /**
+     * Muestra notificación flotante estilo iOS Dynamic Island
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById("ios-toast");
+      const text = document.getElementById("ios-toast-text");
+      text.textContent = message;
+      toast.classList.remove("opacity-0", "-translate-y-6");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "-translate-y-6");
+      }, 2400);
+    }
+
+    /**
+     * Modal de confirmación personalizado estilo iOS
+     */
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById("confirm-title").textContent = title;
+      document.getElementById("confirm-message").textContent = message;
+      pendingConfirmAction = onConfirm;
+      const modal = document.getElementById("ios-confirm-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById("ios-confirm-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      pendingConfirmAction = null;
+    }
+
+    /**
+     * Convierte color HEX a RGBA
+     */
+    function hexToRgba(hex, alpha) {
+      let clean = hex.replace("#", "");
+      if (clean.length === 3) {
+        clean = clean.split("").map(c => c + c).join("");
+      }
+      const num = parseInt(clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    /**
+     * Escapa HTML para evitar inyecciones al renderizar textos editables
+     */
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /**
+     * ============================================================================
+     * RENDERIZADO DE LA ESCALA VERTICAL DE 17 NIVELES (ESTILO IMAGEN)
+     * ============================================================================
+     */
+    function renderLevelsScale() {
+      const container = document.getElementById("levels-scale-container");
+      container.innerHTML = "";
+
+      appData.levels.forEach((lvl) => {
+        const isActive = lvl.id === selectedLevelId;
+        const glowColor = hexToRgba(lvl.color, 0.55);
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "relative";
+
+        // Barra estilo píldora con degradado horizontal que se difumina hacia la derecha (igual que la imagen)
+        const pill = document.createElement("div");
+        pill.className = `level-pill rounded-full px-4 py-2.5 flex items-center justify-between border ${isActive ? "active-level" : "border-white/15"}`;
+        pill.style.setProperty("--pill-glow", glowColor);
+        pill.style.background = `linear-gradient(90deg, ${hexToRgba(lvl.color, 0.92)} 0%, ${hexToRgba(lvl.color, 0.45)} 58%, rgba(10, 16, 26, 0.65) 100%)`;
+
+        pill.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-white shadow-[0_0_8px_#fff] shrink-0"></span>
+            <span class="font-display text-xs sm:text-sm font-bold tracking-wider text-white uppercase truncate drop-shadow-[0_1px_3px_rgba(0,0,0,0.85)]">
+              ${escapeHtml(lvl.name)}
+            </span>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 ml-2">
+            <span class="font-display text-xs sm:text-sm font-extrabold tracking-wider text-white drop-shadow-[0_0_8px_${lvl.color}]">
+              ${escapeHtml(lvl.calibration)}
+            </span>
+          </div>
+        `;
+
+        pill.addEventListener("click", () => {
+          selectedLevelId = lvl.id;
+          renderLevelsScale();
+          renderLevelDetail();
+          updateSilhouetteHighlight();
+        });
+
+        wrapper.appendChild(pill);
+
+        // Separador visual de la Línea Crítica de Integridad (200)
+        if (lvl.isThreshold || lvl.calibration === "200") {
+          const divider = document.createElement("div");
+          divider.className = "my-2.5 flex items-center gap-2 px-1 select-none";
+          divider.innerHTML = `
+            <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent"></div>
+            <span class="text-[10px] font-display uppercase tracking-widest text-cyan-300 px-2 py-0.5 rounded-full bg-cyan-950/90 border border-cyan-400/50 shadow-[0_0_12px_rgba(0,255,255,0.3)]">
+              ▲ Poder (200+) • Línea de Integridad • Fuerza (&lt;200) ▼
+            </span>
+            <div class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent"></div>
+          `;
+          wrapper.appendChild(divider);
+        }
+
+        container.appendChild(wrapper);
+      });
+    }
+
+    /**
+     * Actualiza la iluminación de la silueta corporal según el nivel seleccionado
+     */
+    function updateSilhouetteHighlight() {
+      const lvl = appData.levels.find(l => l.id === selectedLevelId) || appData.levels[0];
+      if (!lvl) return;
+
+      const auraBg = document.getElementById("body-aura-bg");
+      const activeRing = document.getElementById("active-chakra-ring");
+      const label = document.getElementById("silhouette-zone-label");
+
+      auraBg.style.background = lvl.color;
+      activeRing.setAttribute("cy", lvl.chakraY || 150);
+      activeRing.setAttribute("stroke", lvl.color);
+
+      label.textContent = `Nivel Activo: ${lvl.name} (${lvl.calibration})`;
+      label.style.borderColor = hexToRgba(lvl.color, 0.7);
+      label.style.boxShadow = `0 0 14px ${hexToRgba(lvl.color, 0.35)}`;
+    }
+
+    /**
+     * ============================================================================
+     * RENDERIZADO DE LA TARJETA DE DETALLE DEL NIVEL SELECCIONADO (CON EDICIÓN)
+     * ============================================================================
+     */
+    function renderLevelDetail() {
+      const container = document.getElementById("level-detail-card");
+      const lvlIndex = appData.levels.findIndex(l => l.id === selectedLevelId);
+      const lvl = appData.levels[lvlIndex] || appData.levels[0];
+      if (!lvl) return;
+
+      const isPoder = lvl.zone === "poder" || (parseInt(lvl.numericCal, 10) >= 200);
+      const relatedNotes = (appData.notes || []).filter(n => n.levelId === lvl.id);
+
+      container.style.borderColor = hexToRgba(lvl.color, 0.55);
+      container.style.boxShadow = `0 20px 55px rgba(0,0,0,0.8), 0 0 28px ${hexToRgba(lvl.color, 0.22)}`;
+
+      let headerHtml = "";
+      if (!isEditMode) {
+        headerHtml = `
+          <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-white/10">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-display uppercase tracking-wider font-bold ${isPoder ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-rose-500/20 text-rose-300 border border-rose-400/40'}">
+                  ${isPoder ? 'Campo de Poder (200+)' : 'Campo de Fuerza (<200)'}
+                </span>
+                <span class="text-xs text-slate-400">Nivel de Energía</span>
+              </div>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white tracking-wide" style="text-shadow: 0 0 18px ${hexToRgba(lvl.color, 0.7)}">
+                ${escapeHtml(lvl.name)}
+              </h2>
+            </div>
+            <div class="flex flex-col items-end">
+              <span class="text-[10px] font-display uppercase tracking-widest text-slate-400">Calibración</span>
+              <span class="font-display text-2xl sm:text-3xl font-black" style="color: ${lvl.color}; text-shadow: 0 0 16px ${hexToRgba(lvl.color, 0.8)}">
+                ${escapeHtml(lvl.calibration)}
+              </span>
+            </div>
+          </div>
+        `;
+      } else {
+        // Modo edición en cabecera del nivel
+        headerHtml = `
+          <div class="pb-4 border-b border-amber-400/30 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-display uppercase tracking-wider text-amber-300">Editando Nivel</span>
+              ${appData.levels.length > 1 ? `
+                <button type="button" id="btn-delete-current-level" class="ios-btn px-3 py-1 rounded-xl bg-rose-600/30 hover:bg-rose-600/50 text-rose-200 border border-rose-500/40 text-xs">
+                  Eliminar este nivel
+                </button>
+              ` : ''}
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <div class="sm:col-span-6">
+                <label class="block text-[11px] text-slate-400 mb-1">Nombre</label>
+                <input id="edit-lvl-name" type="text" value="${escapeHtml(lvl.name)}" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-cyan-400/40 text-sm font-bold text-white" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] text-slate-400 mb-1">Calibración</label>
+                <input id="edit-lvl-cal" type="text" value="${escapeHtml(lvl.calibration)}" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-cyan-400/40 text-sm font-display text-cyan-300" />
+              </div>
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] text-slate-400 mb-1">Color Neón</label>
+                <input id="edit-lvl-color" type="color" value="${lvl.color}" class="w-full h-9 rounded-xl bg-slate-900 border border-cyan-400/40 cursor-pointer" />
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Lista de puntos explicativos del nivel
+      const pointsHtml = lvl.points.map((pt, idx) => {
+        if (!isEditMode) {
+          return `
+            <li class="flex items-start gap-3 p-3 rounded-2xl bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.05] transition-colors">
+              <span class="w-2 h-2 rounded-full mt-2 shrink-0" style="background: ${lvl.color}; box-shadow: 0 0 8px ${lvl.color}"></span>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-slate-100/95">${escapeHtml(pt)}</p>
+            </li>
+          `;
+        } else {
+          return `
+            <li class="flex items-start gap-2 p-2.5 rounded-2xl bg-slate-900/90 border border-cyan-400/30">
+              <textarea data-point-idx="${idx}" rows="3" class="edit-level-point-input flex-1 bg-transparent text-sm text-white leading-relaxed focus:outline-none resize-y">${escapeHtml(pt)}</textarea>
+              <button type="button" data-del-point-idx="${idx}" class="btn-del-level-point ios-btn p-1.5 rounded-lg bg-rose-500/20 hover:bg-rose-500/40 text-rose-300 text-xs" title="Eliminar punto">
+                ✕
+              </button>
+            </li>
+          `;
+        }
+      }).join("");
+
+      const addPointBtnHtml = isEditMode ? `
+        <button type="button" id="btn-add-level-point" class="mt-3 w-full ios-btn py-2.5 rounded-2xl border border-dashed border-cyan-400/50 text-cyan-300 hover:bg-cyan-400/10 text-xs font-semibold">
+          + Agregar Nuevo Punto Explicativo a ${escapeHtml(lvl.name)}
+        </button>
+      ` : "";
+
+      // Notas personales asociadas a este nivel
+      const notesSectionHtml = `
+        <div class="mt-6 pt-4 border-t border-white/10">
+          <div class="flex items-center justify-between mb-3">
+            <h4 class="text-xs font-display uppercase tracking-wider text-cyan-300 flex items-center gap-2">
+              <span>Mis Notas en este Nivel (${relatedNotes.length})</span>
+            </h4>
+            <button type="button" id="btn-quick-add-note-level" class="ios-btn px-3 py-1 rounded-full bg-cyan-400/15 hover:bg-cyan-400/25 text-cyan-200 border border-cyan-400/40 text-xs font-medium">
+              + Agregar Nota Aquí
+            </button>
+          </div>
+          ${relatedNotes.length === 0 ? `
+            <p class="text-xs text-slate-400 italic">Aún no has agregado notas personales para ${escapeHtml(lvl.name)}.</p>
+          ` : `
+            <div class="space-y-2.5">
+              ${relatedNotes.map(n => `
+                <div class="p-3.5 rounded-2xl bg-cyan-950/30 border border-cyan-400/25">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-semibold text-cyan-200">${escapeHtml(n.title)}</span>
+                    <span class="text-[10px] text-slate-400">${escapeHtml(n.date)}</span>
+                  </div>
+                  <p class="text-xs text-slate-200/90 mt-1.5 whitespace-pre-line">${escapeHtml(n.content)}</p>
+                </div>
+              `).join("")}
+            </div>
+          `}
+        </div>
+      `;
+
+      // Botones Anterior / Siguiente nivel estilo iOS
+      const prevLvl = appData.levels[lvlIndex - 1];
+      const nextLvl = appData.levels[lvlIndex + 1];
+      const navFooterHtml = `
+        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+          ${prevLvl ? `
+            <button type="button" data-jump-id="${prevLvl.id}" class="btn-jump-level ios-btn px-3.5 py-2 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-200 flex items-center gap-1.5">
+              <span>↑</span>
+              <span>Subir a ${escapeHtml(prevLvl.name)} (${escapeHtml(prevLvl.calibration)})</span>
+            </button>
+          ` : '<div></div>'}
+          ${nextLvl ? `
+            <button type="button" data-jump-id="${nextLvl.id}" class="btn-jump-level ios-btn px-3.5 py-2 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs text-slate-200 flex items-center gap-1.5">
+              <span>Bajar a ${escapeHtml(nextLvl.name)} (${escapeHtml(nextLvl.calibration)})</span>
+              <span>↓</span>
+            </button>
+          ` : '<div></div>'}
+        </div>
+      `;
+
+      container.innerHTML = `
+        <div class="animate-ios-card">
+          ${headerHtml}
+          <ul class="mt-4 space-y-2.5">
+            ${pointsHtml}
+          </ul>
+          ${addPointBtnHtml}
+          ${notesSectionHtml}
+          ${navFooterHtml}
+        </div>
+      `;
+
+      // Listeners internos de edición y navegación
+      if (isEditMode) {
+        const nameInput = document.getElementById("edit-lvl-name");
+        const calInput = document.getElementById("edit-lvl-cal");
+        const colorInput = document.getElementById("edit-lvl-color");
+
+        nameInput?.addEventListener("input", (e) => {
+          lvl.name = e.target.value;
+          renderLevelsScale();
+          updateSilhouetteHighlight();
+          saveData("");
+        });
+        calInput?.addEventListener("input", (e) => {
+          lvl.calibration = e.target.value;
+          const parsedNum = parseInt(e.target.value, 10);
+          if (!isNaN(parsedNum)) {
+            lvl.numericCal = parsedNum;
+            lvl.zone = parsedNum >= 200 ? "poder" : "fuerza";
+          }
+          renderLevelsScale();
+          updateSilhouetteHighlight();
+          saveData("");
+        });
+        colorInput?.addEventListener("input", (e) => {
+          lvl.color = e.target.value;
+          renderLevelsScale();
+          updateSilhouetteHighlight();
+          container.style.borderColor = hexToRgba(lvl.color, 0.55);
+          saveData("");
+        });
+
+        document.querySelectorAll(".edit-level-point-input").forEach(ta => {
+          ta.addEventListener("input", (e) => {
+            const idx = parseInt(e.target.dataset.pointIdx, 10);
+            lvl.points[idx] = e.target.value;
+            saveData("");
+          });
+        });
+
+        document.querySelectorAll(".btn-del-level-point").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = parseInt(btn.dataset.delPointIdx, 10);
+            lvl.points.splice(idx, 1);
+            saveData("Punto eliminado");
+            renderLevelDetail();
+          });
+        });
+
+        document.getElementById("btn-add-level-point")?.addEventListener("click", () => {
+          lvl.points.push("Nuevo punto explicativo...");
+          saveData("Punto agregado");
+          renderLevelDetail();
+        });
+
+        document.getElementById("btn-delete-current-level")?.addEventListener("click", () => {
+          openConfirmModal(
+            "Eliminar Nivel",
+            `¿Estás seguro de eliminar "${lvl.name}" de la escala?`,
+            () => {
+              appData.levels.splice(lvlIndex, 1);
+              selectedLevelId = appData.levels[0]?.id || "";
+              saveData("Nivel eliminado");
+              renderAll();
+            }
+          );
+        });
+      }
+
+      document.getElementById("btn-quick-add-note-level")?.addEventListener("click", () => {
+        switchTab("notas");
+        const select = document.getElementById("note-level-select");
+        if (select) select.value = lvl.id;
+        document.getElementById("note-title")?.focus();
+      });
+
+      document.querySelectorAll(".btn-jump-level").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedLevelId = btn.dataset.jumpId;
+          renderLevelsScale();
+          renderLevelDetail();
+          updateSilhouetteHighlight();
+        });
+      });
+    }
+
+    /**
+     * ============================================================================
+     * RENDERIZADO DE SECCIONES TEÓRICAS ("QUÉ ES LA CONCIENCIA", "¿QUÉ ES?", "QUÉ NO ES")
+     * ============================================================================
+     */
+    function renderTheoreticalSections() {
+      // 1. Qué es la conciencia
+      const cContainer = document.getElementById("section-conciencia-container");
+      const cData = appData.conciencia;
+      cContainer.innerHTML = `
+        <div class="flex items-center justify-between pb-4 border-b border-cyan-400/25">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-cyan-300 tracking-wide">
+            ${escapeHtml(cData.title)}
+          </h2>
+          <span class="text-xs font-display uppercase tracking-widest text-cyan-400/70">Fundamentos</span>
+        </div>
+        <div class="mt-6 space-y-5">
+          ${cData.quotes.map((q, idx) => `
+            <blockquote class="p-5 rounded-2xl bg-cyan-950/25 border-l-4 border-cyan-400 shadow-[0_8px_25px_rgba(0,0,0,0.4)]">
+              ${!isEditMode ? `
+                <p class="text-sm sm:text-base leading-relaxed text-slate-100 italic">“${escapeHtml(q.text)}”</p>
+                <footer class="mt-3 text-xs sm:text-sm font-semibold text-cyan-300">${escapeHtml(q.author)}</footer>
+              ` : `
+                <textarea data-q-idx="${idx}" rows="4" class="edit-quote-text w-full bg-slate-900/90 p-2.5 rounded-xl border border-cyan-400/30 text-sm text-white">${escapeHtml(q.text)}</textarea>
+                <input data-q-author-idx="${idx}" type="text" value="${escapeHtml(q.author)}" class="edit-quote-author mt-2 w-full bg-slate-900/90 px-3 py-1.5 rounded-xl border border-cyan-400/30 text-xs text-cyan-300" />
+              `}
+            </blockquote>
+          `).join("")}
+        </div>
+      `;
+
+      if (isEditMode) {
+        cContainer.querySelectorAll(".edit-quote-text").forEach(el => {
+          el.addEventListener("input", (e) => {
+            cData.quotes[parseInt(e.target.dataset.qIdx, 10)].text = e.target.value;
+            saveData("");
+          });
+        });
+        cContainer.querySelectorAll(".edit-quote-author").forEach(el => {
+          el.addEventListener("input", (e) => {
+            cData.quotes[parseInt(e.target.dataset.qAuthorIdx, 10)].author = e.target.value;
+            saveData("");
+          });
+        });
+      }
+
+      // 2. ¿Qué es el Mapa de la Conciencia?
+      const qContainer = document.getElementById("section-que-es-container");
+      const qData = appData.queEsElMapa;
+      qContainer.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-cyan-400/25">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-cyan-300 tracking-wide">
+            ${escapeHtml(qData.title)}
+          </h2>
+          <span class="text-xs font-display uppercase tracking-widest text-cyan-400/70">Principios & Escala Logarítmica</span>
+        </div>
+
+        <ul class="mt-5 space-y-3">
+          ${qData.points.map((pt, idx) => `
+            <li class="flex items-start gap-3 p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 mt-2 shrink-0 shadow-[0_0_8px_#00ffff]"></span>
+              ${!isEditMode ? `
+                <p class="text-sm sm:text-[15px] leading-relaxed text-slate-100/95">${escapeHtml(pt)}</p>
+              ` : `
+                <textarea data-qe-idx="${idx}" rows="3" class="edit-qe-point flex-1 bg-slate-900/90 p-2 rounded-xl border border-cyan-400/30 text-sm text-white">${escapeHtml(pt)}</textarea>
+                <button type="button" data-del-qe="${idx}" class="btn-del-qe ios-btn p-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs">✕</button>
+              `}
+            </li>
+          `).join("")}
+        </ul>
+
+        ${isEditMode ? `
+          <button type="button" id="btn-add-qe-point" class="mt-3 w-full ios-btn py-2.5 rounded-2xl border border-dashed border-cyan-400/50 text-cyan-300 text-xs font-semibold">
+            + Agregar Nuevo Punto a "¿Qué es el Mapa?"
+          </button>
+        ` : ''}
+
+        <!-- Nota destacada sobre los niveles debajo de 200 -->
+        <div class="mt-6 p-5 rounded-2xl bg-rose-950/30 border border-rose-500/40">
+          <h3 class="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-rose-300 mb-2">
+            Nota Crítica: Los niveles debajo de 200
+          </h3>
+          ${!isEditMode ? `
+            <p class="text-sm sm:text-[15px] leading-relaxed text-rose-100/90">${escapeHtml(qData.notaDebajo200)}</p>
+          ` : `
+            <textarea id="edit-nota-200" rows="5" class="w-full bg-slate-900/90 p-2.5 rounded-xl border border-rose-400/40 text-sm text-white">${escapeHtml(qData.notaDebajo200)}</textarea>
+          `}
+        </div>
+      `;
+
+      if (isEditMode) {
+        qContainer.querySelectorAll(".edit-qe-point").forEach(el => {
+          el.addEventListener("input", (e) => {
+            qData.points[parseInt(e.target.dataset.qeIdx, 10)] = e.target.value;
+            saveData("");
+          });
+        });
+        qContainer.querySelectorAll(".btn-del-qe").forEach(btn => {
+          btn.addEventListener("click", () => {
+            qData.points.splice(parseInt(btn.dataset.delQe, 10), 1);
+            saveData("Punto eliminado");
+            renderTheoreticalSections();
+          });
+        });
+        document.getElementById("btn-add-qe-point")?.addEventListener("click", () => {
+          qData.points.push("Nuevo principio del Mapa de la Conciencia...");
+          saveData("Punto agregado");
+          renderTheoreticalSections();
+        });
+        document.getElementById("edit-nota-200")?.addEventListener("input", (e) => {
+          qData.notaDebajo200 = e.target.value;
+          saveData("");
+        });
+      }
+
+      // 3. Qué NO es el Mapa de la Conciencia
+      const noContainer = document.getElementById("section-que-no-es-container");
+      const noData = appData.queNoEsElMapa;
+      noContainer.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-cyan-400/25">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-cyan-300 tracking-wide">
+            ${escapeHtml(noData.title)}
+          </h2>
+          <span class="text-xs font-display uppercase tracking-widest text-cyan-400/70">Aclaraciones Esenciales</span>
+        </div>
+
+        <ul class="mt-5 space-y-3">
+          ${noData.points.map((pt, idx) => `
+            <li class="flex items-start gap-3 p-4 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+              <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-400 mt-1.5 shrink-0 shadow-[0_0_10px_#e879f9]"></span>
+              ${!isEditMode ? `
+                <p class="text-sm sm:text-base leading-relaxed text-slate-100">${escapeHtml(pt)}</p>
+              ` : `
+                <textarea data-qno-idx="${idx}" rows="3" class="edit-qno-point flex-1 bg-slate-900/90 p-2 rounded-xl border border-cyan-400/30 text-sm text-white">${escapeHtml(pt)}</textarea>
+                <button type="button" data-del-qno="${idx}" class="btn-del-qno ios-btn p-1.5 rounded-lg bg-rose-500/20 text-rose-300 text-xs">✕</button>
+              `}
+            </li>
+          `).join("")}
+        </ul>
+
+        ${isEditMode ? `
+          <button type="button" id="btn-add-qno-point" class="mt-3 w-full ios-btn py-2.5 rounded-2xl border border-dashed border-cyan-400/50 text-cyan-300 text-xs font-semibold">
+            + Agregar Nuevo Punto a "Qué NO es el Mapa"
+          </button>
+        ` : ''}
+      `;
+
+      if (isEditMode) {
+        noContainer.querySelectorAll(".edit-qno-point").forEach(el => {
+          el.addEventListener("input", (e) => {
+            noData.points[parseInt(e.target.dataset.qnoIdx, 10)] = e.target.value;
+            saveData("");
+          });
+        });
+        noContainer.querySelectorAll(".btn-del-qno").forEach(btn => {
+          btn.addEventListener("click", () => {
+            noData.points.splice(parseInt(btn.dataset.delQno, 10), 1);
+            saveData("Punto eliminado");
+            renderTheoreticalSections();
+          });
+        });
+        document.getElementById("btn-add-qno-point")?.addEventListener("click", () => {
+          noData.points.push("Nueva aclaración...");
+          saveData("Punto agregado");
+          renderTheoreticalSections();
+        });
+      }
+    }
+
+    /**
+     * ============================================================================
+     * RENDERIZADO DE NOTAS Y ESTUDIOS PERSONALES
+     * ============================================================================
+     */
+    function populateNoteLevelSelects() {
+      const formSelect = document.getElementById("note-level-select");
+      const filterSelect = document.getElementById("notes-filter-level");
+      if (!formSelect || !filterSelect) return;
+
+      const currentFormVal = formSelect.value || "general";
+      const currentFilterVal = filterSelect.value || "all";
+
+      const levelOptions = appData.levels.map(l => 
+        `<option value="${escapeHtml(l.id)}">${escapeHtml(l.name)} (${escapeHtml(l.calibration)})</option>`
+      ).join("");
+
+      formSelect.innerHTML = `<option value="general">General / Todo el Mapa</option>${levelOptions}`;
+      filterSelect.innerHTML = `<option value="all">Todos los niveles</option><option value="general">General / Todo el Mapa</option>${levelOptions}`;
+
+      formSelect.value = currentFormVal;
+      filterSelect.value = currentFilterVal;
+    }
+
+    function renderNotesList() {
+      const container = document.getElementById("notes-list-container");
+      const badge = document.getElementById("notes-badge-count");
+      const searchQuery = (document.getElementById("notes-search-input")?.value || "").toLowerCase();
+      const filterLvl = document.getElementById("notes-filter-level")?.value || "all";
+
+      const notes = appData.notes || [];
+      badge.textContent = notes.length;
+
+      const filtered = notes.filter(n => {
+        const matchesLevel = filterLvl === "all" || n.levelId === filterLvl;
+        const matchesText = !searchQuery || 
+          n.title.toLowerCase().includes(searchQuery) || 
+          n.content.toLowerCase().includes(searchQuery);
+        return matchesLevel && matchesText;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full p-8 rounded-2xl bg-slate-950/50 border border-dashed border-cyan-400/25 text-center">
+            <p class="text-sm text-slate-300">No hay notas que coincidan con este filtro.</p>
+            <p class="text-xs text-slate-500 mt-1">Usa el formulario superior para registrar tus reflexiones y estudios.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(note => {
+        const lvlObj = appData.levels.find(l => l.id === note.levelId);
+        const badgeColor = lvlObj ? lvlObj.color : "#00ffff";
+        const badgeLabel = lvlObj ? `${lvlObj.name} (${lvlObj.calibration})` : "General / Todo el Mapa";
+
+        return `
+          <article class="p-4 sm:p-5 rounded-2xl bg-slate-950/75 border border-cyan-400/25 flex flex-col justify-between gap-3 hover:border-cyan-400/50 transition-colors">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-display font-bold uppercase tracking-wider" style="background: ${hexToRgba(badgeColor, 0.2)}; color: ${badgeColor}; border: 1px solid ${hexToRgba(badgeColor, 0.5)}">
+                  ${escapeHtml(badgeLabel)}
+                </span>
+                <span class="text-[11px] text-slate-400">${escapeHtml(note.date)}</span>
+              </div>
+              <h3 class="font-semibold text-base text-white">${escapeHtml(note.title)}</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-2 whitespace-pre-line leading-relaxed">${escapeHtml(note.content)}</p>
+            </div>
+            <div class="pt-3 border-t border-white/10 flex items-center justify-end gap-2">
+              <button type="button" data-edit-note="${note.id}" class="btn-edit-note ios-btn px-3 py-1 rounded-xl bg-cyan-400/15 text-cyan-300 text-xs font-medium">
+                Editar
+              </button>
+              <button type="button" data-del-note="${note.id}" class="btn-del-note ios-btn px-3 py-1 rounded-xl bg-rose-500/15 text-rose-300 text-xs font-medium">
+                Eliminar
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      container.querySelectorAll(".btn-edit-note").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const note = appData.notes.find(n => n.id === btn.dataset.editNote);
+          if (!note) return;
+          document.getElementById("note-edit-id").value = note.id;
+          document.getElementById("note-title").value = note.title;
+          document.getElementById("note-level-select").value = note.levelId;
+          document.getElementById("note-content").value = note.content;
+          document.getElementById("btn-cancel-note-edit").classList.remove("hidden");
+          document.getElementById("note-title").focus();
+        });
+      });
+
+      container.querySelectorAll(".btn-del-note").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.delNote;
+          openConfirmModal(
+            "Eliminar Nota",
+            "¿Deseas eliminar esta nota de estudio de forma permanente?",
+            () => {
+              appData.notes = appData.notes.filter(n => n.id !== id);
+              saveData("Nota eliminada");
+              renderNotesList();
+              renderLevelDetail();
+            }
+          );
+        });
+      });
+    }
+
+    /**
+     * Cambio de pestaña estilo iOS Segmented Control
+     */
+    function switchTab(tabName) {
+      activeTab = tabName;
+      const tabs = ["escala", "conciencia", "que-es", "que-no-es", "notas"];
+      tabs.forEach(t => {
+        const sec = document.getElementById(`view-${t}`);
+        if (sec) {
+          if (t === tabName) {
+            sec.classList.remove("hidden");
+          } else {
+            sec.classList.add("hidden");
+          }
+        }
+      });
+
+      document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = "nav-tab-btn ios-btn shrink-0 px-4 py-2 rounded-2xl text-xs sm:text-sm font-semibold bg-cyan-400 text-slate-950 shadow-[0_0_18px_rgba(0,255,255,0.45)]";
+        } else {
+          btn.className = "nav-tab-btn ios-btn shrink-0 px-4 py-2 rounded-2xl text-xs sm:text-sm font-medium text-cyan-100/80 hover:text-white bg-slate-900/60 border border-cyan-400/20 flex items-center gap-1.5";
+        }
+      });
+    }
+
+    function renderAll() {
+      renderLevelsScale();
+      renderLevelDetail();
+      updateSilhouetteHighlight();
+      renderTheoreticalSections();
+      populateNoteLevelSelects();
+      renderNotesList();
+    }
+
+    /**
+     * ============================================================================
+     * FONDO ANIMADO DE PARTÍCULAS FLOTANTES CYAN NEÓN (HTML5 CANVAS)
+     * ============================================================================
+     */
+    function initParticlesCanvas() {
+      const canvas = document.getElementById("particle-canvas");
+      const ctx = canvas.getContext("2d");
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+
+      const particleCount = Math.min(85, Math.floor((width * height) / 15000));
+      const particles = [];
+
+      for (let i = 0; i < particleCount; i++) {
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -Math.random() * 0.45 - 0.12, // Flotan suavemente hacia arriba como energía ascendente
+          alpha: Math.random() * 0.65 + 0.2,
+          pulseSpeed: Math.random() * 0.02 + 0.005,
+          phase: Math.random() * Math.PI * 2
+        });
+      }
+
+      window.addEventListener("resize", () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      function animateParticles() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += p.pulseSpeed;
+
+          if (p.y < -10) {
+            p.y = height + 10;
+            p.x = Math.random() * width;
+          }
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+
+          const currentAlpha = p.alpha * (0.65 + 0.35 * Math.sin(p.phase));
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(0, 255, 255, ${currentAlpha})`;
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = "#00ffff";
+          ctx.fill();
+        }
+
+        // Conexiones sutiles entre partículas cercanas
+        ctx.shadowBlur = 0;
+        for (let i = 0; i < particles.length; i++) {
+          for (let j = i + 1; j < particles.length; j++) {
+            const dx = particles[i].x - particles[j].x;
+            const dy = particles[i].y - particles[j].y;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < 110) {
+              ctx.beginPath();
+              ctx.moveTo(particles[i].x, particles[i].y);
+              ctx.lineTo(particles[j].x, particles[j].y);
+              ctx.strokeStyle = `rgba(0, 255, 255, ${(1 - dist / 110) * 0.12})`;
+              ctx.lineWidth = 0.7;
+              ctx.stroke();
+            }
+          }
+        }
+
+        requestAnimationFrame(animateParticles);
+      }
+
+      animateParticles();
+    }
+
+    /**
+     * ============================================================================
+     * INICIALIZACIÓN Y EVENTOS GLOBALES
+     * ============================================================================
+     */
+    window.addEventListener("DOMContentLoaded", () => {
+      initParticlesCanvas();
+      renderAll();
+
+      // Navegación por pestañas
+      document.querySelectorAll(".nav-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+      });
+
+      // Nodos interactivos sobre la silueta humana
+      document.querySelectorAll(".chakra-node").forEach(node => {
+        node.addEventListener("click", () => {
+          const targetCal = parseInt(node.dataset.targetCal, 10);
+          const match = appData.levels.find(l => l.numericCal === targetCal) || appData.levels[0];
+          if (match) {
+            selectedLevelId = match.id;
+            renderLevelsScale();
+            renderLevelDetail();
+            updateSilhouetteHighlight();
+          }
+        });
+      });
+
+      // Switch Modo Edición
+      const editToggleBtn = document.getElementById("toggle-edit-btn");
+      const editBanner = document.getElementById("edit-mode-banner");
+      editToggleBtn.addEventListener("click", () => {
+        isEditMode = !isEditMode;
+        editToggleBtn.classList.toggle("on", isEditMode);
+        editToggleBtn.setAttribute("aria-checked", String(isEditMode));
+        editBanner.classList.toggle("hidden", !isEditMode);
+        renderAll();
+        showToast(isEditMode ? "Modo Edición activado" : "Modo Lectura activado");
+      });
+
+      // Modal Nuevo Nivel / Tema
+      const newModal = document.getElementById("new-item-modal");
+      document.getElementById("btn-open-new-modal").addEventListener("click", () => {
+        newModal.classList.remove("hidden");
+        newModal.classList.add("flex");
+      });
+      const closeNewModal = () => {
+        newModal.classList.add("hidden");
+        newModal.classList.remove("flex");
+      };
+      document.getElementById("btn-close-new-modal").addEventListener("click", closeNewModal);
+      document.getElementById("btn-cancel-new-modal").addEventListener("click", closeNewModal);
+
+      document.getElementById("new-lvl-color").addEventListener("input", (e) => {
+        document.getElementById("new-lvl-color-hex").textContent = e.target.value;
+      });
+
+      document.getElementById("new-level-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("new-lvl-name").value.trim();
+        const cal = document.getElementById("new-lvl-cal").value.trim();
+        const color = document.getElementById("new-lvl-color").value;
+        const zone = document.getElementById("new-lvl-zone").value;
+        const rawPoints = document.getElementById("new-lvl-points").value
+          .split("\n")
+          .map(line => line.trim())
+          .filter(Boolean);
+
+        const numCal = parseInt(cal, 10) || (zone === "poder" ? 250 : 100);
+        const newId = "custom_" + Date.now();
+
+        const newLevel = {
+          id: newId,
+          name,
+          calibration: cal,
+          numericCal: numCal,
+          color,
+          zone,
+          chakraY: numCal >= 500 ? 52 : numCal >= 200 ? 116 : 182,
+          points: rawPoints.length ? rawPoints : ["Descripción personalizada."]
+        };
+
+        // Insertar ordenadamente según su calibración numérica de mayor a menor
+        const insertIdx = appData.levels.findIndex(l => numCal >= l.numericCal);
+        if (insertIdx === -1) {
+          appData.levels.push(newLevel);
+        } else {
+          appData.levels.splice(insertIdx, 0, newLevel);
+        }
+
+        selectedLevelId = newId;
+        saveData("Nuevo nivel agregado a la escala");
+        closeNewModal();
+        e.target.reset();
+        switchTab("escala");
+        renderAll();
+      });
+
+      // Formulario de Notas y Estudios
+      document.getElementById("btn-new-note-focus").addEventListener("click", () => {
+        document.getElementById("note-edit-id").value = "";
+        document.getElementById("note-form").reset();
+        document.getElementById("btn-cancel-note-edit").classList.add("hidden");
+        document.getElementById("note-title").focus();
+      });
+
+      document.getElementById("btn-cancel-note-edit").addEventListener("click", () => {
+        document.getElementById("note-edit-id").value = "";
+        document.getElementById("note-form").reset();
+        document.getElementById("btn-cancel-note-edit").classList.add("hidden");
+      });
+
+      document.getElementById("note-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const editId = document.getElementById("note-edit-id").value;
+        const title = document.getElementById("note-title").value.trim();
+        const levelId = document.getElementById("note-level-select").value;
+        const content = document.getElementById("note-content").value.trim();
+        const dateStr = new Date().toLocaleDateString("es-ES", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric"
+        });
+
+        if (!appData.notes) appData.notes = [];
+
+        if (editId) {
+          const existing = appData.notes.find(n => n.id === editId);
+          if (existing) {
+            existing.title = title;
+            existing.levelId = levelId;
+            existing.content = content;
+            existing.date = dateStr + " (editado)";
+          }
+          showToast("Nota actualizada");
+        } else {
+          appData.notes.unshift({
+            id: "note_" + Date.now(),
+            title,
+            levelId,
+            content,
+            date: dateStr
+          });
+          showToast("Nota agregada a tu cuaderno");
+        }
+
+        saveData("");
+        e.target.reset();
+        document.getElementById("note-edit-id").value = "";
+        document.getElementById("btn-cancel-note-edit").classList.add("hidden");
+        renderNotesList();
+        renderLevelDetail();
+      });
+
+      document.getElementById("notes-search-input").addEventListener("input", renderNotesList);
+      document.getElementById("notes-filter-level").addEventListener("change", renderNotesList);
+
+      // Exportar JSON
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `Mapa_Conciencia_Hawkins_Respaldo_${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Respaldo JSON descargado");
+      });
+
+      // Importar JSON
+      document.getElementById("input-import-json").addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (imported && Array.isArray(imported.levels)) {
+              appData = imported;
+              selectedLevelId = appData.levels[0]?.id || "coraje";
+              saveData("Respaldo JSON importado correctamente");
+              renderAll();
+            } else {
+              showToast("El archivo JSON no tiene el formato válido");
+            }
+          } catch (err) {
+            showToast("Error al leer el archivo JSON");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      // Restaurar Original
+      document.getElementById("btn-reset-data").addEventListener("click", () => {
+        openConfirmModal(
+          "Restaurar Texto Original",
+          "¿Deseas restaurar todo el contenido original de David R. Hawkins? (Se perderán los cambios locales no exportados).",
+          () => {
+            localStorage.removeItem(STORAGE_KEY);
+            appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            selectedLevelId = "coraje";
+            saveData("Contenido original restaurado");
+            renderAll();
+          }
+        );
+      });
+
+      // Eventos del modal de confirmación
+      document.getElementById("confirm-cancel-btn").addEventListener("click", closeConfirmModal);
+      document.getElementById("confirm-ok-btn").addEventListener("click", () => {
+        if (typeof pendingConfirmAction === "function") {
+          pendingConfirmAction();
+        }
+        closeConfirmModal();
+      });
+    });
+  </script>
+</body>
+</html>
